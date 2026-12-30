@@ -110,7 +110,7 @@ async function api(req,res,url){
       return json(res,200,{ok:true,estudado,revisado}); }
     if(p==='/api/aulas'){ let sql='SELECT * FROM aulas WHERE 1=1', args=[];
       if(q.get('disciplina')){sql+=' AND disciplina=?';args.push(q.get('disciplina'));}
-      if(q.get('busca')){sql+=' AND (titulo LIKE ? OR assunto LIKE ? OR canal LIKE ?)';const t='%'+q.get('busca')+'%';args.push(t,t,t);}
+      if(q.get('busca')){sql+=' AND (titulo LIKE ? OR assunto LIKE ? OR canal LIKE ? OR disciplina LIKE ?)';const t='%'+q.get('busca')+'%';args.push(t,t,t,t);}
       if(q.get('status')){sql+=' AND status=?';args.push(q.get('status'));}
       return json(res,200,db.prepare(sql+' ORDER BY complementar,disciplina,titulo').all(...args)); }
     if((mm=p.match(/^\/api\/aulas\/(\d+)\/status$/))&&m==='POST'){ const b=await lerBody(req);
@@ -181,7 +181,7 @@ async function api(req,res,url){
         .run(r.ef,r.repeticoes,r.intervalo,prox.toLocaleDateString('en-CA'),qualidade<3?1:0,mm[1]);
       addXP('flashcard',qualidade<3?2:5);
       return json(res,200,{...r,proxima_revisao:prox.toLocaleDateString('en-CA')}); }
-    if(p==='/api/cronograma') return json(res,200,db.prepare('SELECT * FROM cronograma ORDER BY data,id').all());
+    if(p==='/api/cronograma') return json(res,200,db.prepare('SELECT c.*,a.nome AS assunto_nome FROM cronograma c LEFT JOIN assuntos a ON a.id=c.assunto_id ORDER BY c.data,c.id').all());
     if(p==='/api/cronograma/gerar'&&m==='POST'){ const b=await lerBody(req); const s=getSettings();
       const horas=Number(b.horas_dia||s.horas_dia||2), dias=(b.dias_semana||s.dias_semana||'1,2,3,4,5').toString().split(',').map(Number);
       const perfis=perfisDoAlvo(s.perfil_alvo); const ph=perfis.map(()=>'?').join(',');

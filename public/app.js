@@ -45,7 +45,12 @@ async function vEdital(){const discs=await api('/api/edital');
      <td><input class="check" type="checkbox" ${a.revisado?'checked':''} onchange="marcarAssunto(${a.id},'revisado',this.checked)"></td>
      <td><button class="btn sec" onclick="treinarAssunto('${esc(a.nome).replace(/'/g,"\\'")}')">Questões</button></td></tr>`).join('')}</table></details>`;}).join('')}`;}
 window.marcarAssunto=async(id,campo,valor)=>{await api('/api/assuntos/'+id,{[campo]:valor});};
-window.treinarAssunto=a=>{sessionStorage.assuntoTreino=a;location.hash='questoes';if(location.hash==='#questoes')rotear();};
+window.treinarAssunto=a=>{sessionStorage.assuntoTreino=a;const ja=location.hash==='#questoes';location.hash='questoes';if(ja)rotear();};
+window.irAula=termo=>{sessionStorage.buscaAula=termo||'';const ja=location.hash==='#aulas';location.hash='aulas';if(ja)rotear();};
+window.irQuestoes=(disc,assunto)=>{sessionStorage.treinoDisc=disc||'';sessionStorage.treinoAssunto=assunto||'';const ja=location.hash==='#questoes';location.hash='questoes';if(ja)rotear();};
+window.irRevisao=()=>{location.hash='flashcards';};
+window.irErradas=()=>{location.hash='erradas';};
+window.irSimulado=()=>{location.hash='simulados';};
 
 async function vAulas(){const f=await api('/api/questoes/filtros').catch(()=>({disciplinas:[]}));
   el.innerHTML=`<h1>Videoaulas</h1><p class="sub">Aulas gratuitas do YouTube mapeadas aos assuntos. Marque o status — fica salvo.</p>
@@ -53,14 +58,16 @@ async function vAulas(){const f=await api('/api/questoes/filtros').catch(()=>({d
   <select id="statusAula"><option value="">Todos os status</option><option value="nao_iniciada">Não iniciada</option><option value="em_andamento">Em andamento</option><option value="concluida">Concluída</option></select></div>
   <div id="listaAulas" style="margin-top:14px"></div>`;
   const carregar=async()=>{const qs=new URLSearchParams({busca:$('#buscaAula').value,status:$('#statusAula').value});
-    const aulas=await api('/api/aulas?'+qs);
-    $('#listaAulas').innerHTML=aulas.length?aulas.map(a=>`<div class="card" style="margin:10px 0">
+    let aulas=await api('/api/aulas?'+qs);let avisoAula='';
+    if(!aulas.length&&$('#buscaAula').value){avisoAula=`<div class="aviso">Nenhuma aula mapeada para “${esc($('#buscaAula').value)}” ainda — mostrando todas as aulas.</div>`;aulas=await api('/api/aulas');}
+    $('#listaAulas').innerHTML=avisoAula+(aulas.length?aulas.map(a=>`<div class="card" style="margin:10px 0">
       <span class="tag">${esc(a.disciplina)}</span> ${a.complementar?'<span class="tag amarelo">complementar — não constou no edital TI 2022</span>':''}
       <span class="tag ${a.status==='concluida'?'verde':a.status==='em_andamento'?'amarelo':''}">${a.status.replace('_',' ')}</span>
       <h3 style="margin-top:8px">${esc(a.titulo)}</h3><div class="muted">${esc(a.assunto)}${a.canal?' · '+esc(a.canal):''}${a.duracao?' · '+esc(a.duracao):''}${a.nivel?' · '+esc(a.nivel):''}</div>
       <div class="linha" style="margin-top:10px"><a class="btn" style="text-decoration:none;text-align:center" href="${esc(a.url)}" target="_blank" rel="noopener">▶ ASSISTIR AULA</a>
       <select onchange="statusAula(${a.id},this.value)"><option value="nao_iniciada" ${a.status==='nao_iniciada'?'selected':''}>Não iniciada</option><option value="em_andamento" ${a.status==='em_andamento'?'selected':''}>Em andamento</option><option value="concluida" ${a.status==='concluida'?'selected':''}>Concluída</option></select></div></div>`).join('')
-      :'<div class="aviso">Nenhuma aula encontrada com esse filtro.</div>';};
+      :'<div class="aviso">Nenhuma aula encontrada com esse filtro.</div>');};
+  if(sessionStorage.buscaAula){$('#buscaAula').value=sessionStorage.buscaAula;sessionStorage.removeItem('buscaAula');}
   $('#buscaAula').oninput=carregar;$('#statusAula').onchange=carregar;carregar();}
 window.statusAula=async(id,status)=>{await api(`/api/aulas/${id}/status`,{status});rotear();};
 
@@ -74,11 +81,20 @@ async function vQuestoes(modoInicial){const f=await api('/api/questoes/filtros')
    <select id="assQ"><option value="">— assunto —</option>${f.assuntos.map(a=>`<option value="${esc(a.assunto)}">${esc(a.disciplina)} · ${esc(a.assunto)}</option>`).join('')}</select>
    <select id="qtdQ"><option>5</option><option selected>10</option><option>20</option><option>30</option></select>
    <button class="btn" id="iniciarQ">Iniciar</button></div></div><div id="areaQ" style="margin-top:14px"></div>`;
-  if(sessionStorage.assuntoTreino){$('#modoQ').value='assunto';$('#assQ').value=sessionStorage.assuntoTreino;sessionStorage.removeItem('assuntoTreino');}
+  let autoIniciar=false;
+  if(sessionStorage.treinoDisc!==undefined||sessionStorage.treinoAssunto!==undefined){
+    const disc=sessionStorage.treinoDisc||'',ass=sessionStorage.treinoAssunto||'';
+    sessionStorage.removeItem('treinoDisc');sessionStorage.removeItem('treinoAssunto');
+    if(ass){$('#assQ').value=ass;}
+    if(ass&&$('#assQ').value===ass){$('#modoQ').value='assunto';}
+    else if(disc){$('#discQ').value=disc;$('#modoQ').value=$('#discQ').value===disc?'disciplina':'aleatorias';}
+    autoIniciar=true;}
+  if(sessionStorage.assuntoTreino){$('#assQ').value=sessionStorage.assuntoTreino;$('#modoQ').value=$('#assQ').value===sessionStorage.assuntoTreino?'assunto':'aleatorias';sessionStorage.removeItem('assuntoTreino');}
   $('#iniciarQ').onclick=async()=>{const qs=new URLSearchParams({modo:$('#modoQ').value,disciplina:$('#discQ').value,assunto:$('#assQ').value,limite:$('#qtdQ').value,perfil:settings.perfil_alvo});
     const qsList=await api('/api/questoes?'+qs);
     if(!qsList.length){$('#areaQ').innerHTML='<div class="aviso">Nenhuma questão nesse filtro (se for “só as que errei”, parabéns: nada pendente!).</div>';return;}
-    sessaoQ={lista:qsList,i:0,acertos:0};mostrarQuestao();};}
+    sessaoQ={lista:qsList,i:0,acertos:0};mostrarQuestao();};
+  if(autoIniciar)$('#iniciarQ').click();}
 function mostrarQuestao(){const {lista,i}=sessaoQ;const q=lista[i];const letras='ABCDE';
   $('#areaQ').innerHTML=`<div class="card"><div class="muted">Questão ${i+1} de ${lista.length} · acertos: ${sessaoQ.acertos}</div>${barra(100*i/lista.length)}
    <span class="tag">${esc(q.disciplina)}</span> <span class="tag">${esc(q.assunto)}</span> <span class="tag">${esc(q.dificuldade)}</span> <span class="tag amarelo">${esc(q.origem)}</span>
@@ -160,6 +176,11 @@ function mostrarFlash(){const area=$('#areaFlash');if(!area)return;
     :`<button class="btn" style="width:100%" onclick="versoVisivel=true;mostrarFlash()">Mostrar resposta</button>`}</div>`;}
 window.avaliarFlash=async(id,avaliacao)=>{await api(`/api/flashcards/${id}/revisar`,{avaliacao});idxFlash++;versoVisivel=false;mostrarFlash();};
 
+function atalhosCron(t){
+  const disc=esc(t.disciplina||''),ass=esc(t.assunto_nome||'');
+  if(t.tipo==='simulado')return `<button class="btn sec mini" onclick="irSimulado()">⏱️ Fazer simulado</button>`;
+  if(t.tipo==='revisao')return `<button class="btn sec mini" onclick="irRevisao()">🃏 Flashcards</button><button class="btn sec mini" onclick="irErradas()">❌ Questões erradas</button>`;
+  return `<button class="btn sec mini" data-t="${disc}" onclick="irAula(this.dataset.t)">🎬 Aula</button><button class="btn sec mini" data-d="${disc}" data-a="${ass}" onclick="irQuestoes(this.dataset.d,this.dataset.a)">✍️ Questões</button><button class="btn sec mini" onclick="irRevisao()">🃏 Revisão</button>`;}
 async function vCronograma(){const tarefas=await api('/api/cronograma');
   const diasNomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
   el.innerHTML=`<h1>Cronograma inteligente</h1><p class="sub">Distribui os assuntos pendentes da semana (específicas têm prioridade), com revisões diárias e simulado no último dia.</p>
@@ -169,7 +190,8 @@ async function vCronograma(){const tarefas=await api('/api/cronograma');
   <p class="muted">Reorganizar mantém as tarefas já feitas e redistribui as pendentes a partir de hoje.</p></div>
   <div id="listaCron" style="margin-top:14px">${tarefas.length?Object.entries(tarefas.reduce((g,t)=>{(g[t.data]=g[t.data]||[]).push(t);return g;},{}))
     .map(([data,ts])=>`<div class="card" style="margin:10px 0"><h3>${diasNomes[new Date(data+'T12:00').getDay()]} · ${data.split('-').reverse().join('/')}</h3>
-    ${ts.map(t=>`<label style="color:var(--texto);font-size:14px"><input class="check" type="checkbox" ${t.feito?'checked':''} onchange="feitoCron(${t.id},this.checked)"> <span class="tag">${esc(t.tipo)}</span> ${t.feito?'<s>':''}${esc(t.titulo)}${t.feito?'</s>':''}</label>`).join('')}</div>`).join('')
+    ${ts.map(t=>`<div class="tarefaCron"><label style="color:var(--texto);font-size:14px"><input class="check" type="checkbox" ${t.feito?'checked':''} onchange="feitoCron(${t.id},this.checked)"> <span class="tag">${esc(t.tipo)}</span> ${t.feito?'<s>':''}${esc(t.titulo)}${t.feito?'</s>':''}</label>
+      <span class="atalhos">${atalhosCron(t)}</span></div>`).join('')}</div>`).join('')
     :'<div class="aviso">Nenhum plano ainda. Informe suas horas e clique em “Gerar / reorganizar”.</div>'}</div>`;
   $('#gerarCron').onclick=async()=>{await api('/api/settings',{horas_dia:$('#cHoras').value,dias_semana:$('#cDias').value});
     settings=await api('/api/settings');await api('/api/cronograma/gerar',{horas_dia:Number($('#cHoras').value),dias_semana:$('#cDias').value});rotear();};}
