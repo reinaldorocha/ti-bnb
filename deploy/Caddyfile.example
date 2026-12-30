@@ -1,0 +1,9 @@
+# Troque pelo seu (sub)dominio, apontando o DNS (registro A) para a VPS.
+# O Caddy emite o HTTPS sozinho. Como o sistema nao tem login,
+# o basic_auth abaixo e a protecao: gere o hash com `caddy hash-password`.
+bnb.seudominio.com.br {
+	basic_auth {
+		reinaldo $2a$14$TROQUE_PELO_HASH_GERADO
+	}
+	reverse_proxy 127.0.0.1:3100
+}

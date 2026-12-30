@@ -38,15 +38,56 @@ Copie `.env.example` para `.env` (tudo opcional):
 | `DB_PATH` | `./data/bnb.db` | arquivo do banco SQLite |
 
 
-## Deploy numa VPS
+## Deploy numa VPS (Ubuntu/Debian)
+
+Pré-requisito: Node.js ≥ 22.5 (`node -v`). Se a VPS tiver Node antigo:
 
 ```bash
-git clone <seu-repo> ti-bnb && cd ti-bnb
-cp .env.example .env   # ajuste a PORT se quiser
-node server.js
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt-get install -y nodejs git
 ```
 
-Para manter no ar, use um gerenciador de processos (ex.: `pm2 start server.js --name bnb-ti-master`) ou um serviço systemd, e coloque um proxy reverso (Nginx/Caddy) na frente com HTTPS. Como é um sistema pessoal de usuário único, **não exponha publicamente sem autenticação** — prefira acesso via VPN/Tailscale ou proteção no proxy.
+Instalação:
+
+```bash
+sudo git clone https://github.com/reinaldorocha/ti-bnb.git /opt/ti-bnb
+cd /opt/ti-bnb
+sudo mkdir -p data
+sudo chown -R www-data:www-data /opt/ti-bnb
+```
+
+Serviço systemd (sobe no boot e reinicia sozinho se cair):
+
+```bash
+sudo cp deploy/bnb-ti-master.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now bnb-ti-master
+systemctl status bnb-ti-master
+curl http://127.0.0.1:3100/api/saude   # deve responder {"ok":true,...}
+```
+
+Domínio + HTTPS + senha (o sistema é de usuário único e **não tem login**,
+então não exponha a porta 3100 direto na internet). Com Caddy:
+
+```bash
+sudo apt-get install -y caddy   # ou siga caddyserver.com/docs/install
+caddy hash-password             # gera o hash da sua senha
+# edite deploy/Caddyfile.example (dominio + hash) e copie para /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+Aponte o DNS do (sub)domínio (registro A) para o IP da VPS e acesse
+`https://bnb.seudominio.com.br`. Sem domínio, alternativas: acessar só pela
+rede da VPS via Tailscale/VPN, ou túnel SSH (`ssh -L 3100:127.0.0.1:3100 usuario@vps`).
+
+Atualizar depois de um novo commit:
+
+```bash
+cd /opt/ti-bnb && sudo git pull && sudo systemctl restart bnb-ti-master
+```
+
+O progresso fica em `/opt/ti-bnb/data/bnb.db` e **não** é apagado no `git pull`
+(está fora do Git). Faça backup desse arquivo de tempos em tempos.
 
 ## Backup
 
