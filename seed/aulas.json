@@ -6,7 +6,8 @@
     "canal": "Filipe com Fé",
     "url": "https://www.youtube.com/watch?v=2ODrvCzcuLk",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -15,7 +16,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=101WdX9P_tY",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Raciocínio Lógico e Quantitativo",
@@ -24,7 +26,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=auhF3CtSHw0",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Raciocínio Lógico e Quantitativo",
@@ -33,7 +36,8 @@
     "canal": "MATEMIX",
     "url": "https://www.youtube.com/watch?v=5Css5WyqVzE",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Raciocínio Lógico e Quantitativo",
@@ -42,7 +46,8 @@
     "canal": "Prof. Lucas Pereira",
     "url": "https://www.youtube.com/watch?v=R8WyWHPlnMc",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Lógica de Programação",
@@ -51,7 +56,8 @@
     "canal": "devDrica",
     "url": "https://www.youtube.com/watch?v=ExX7t1_9pj4",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Arquitetura de Software",
@@ -60,16 +66,18 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=Q1zsrE5csC8",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Arquitetura de Software",
     "assunto": "Mensageria e filas (inglês)",
-    "titulo": "Why Food Apps Never Lose Your Order (Queues & Kafka)",
-    "canal": "System Design with Vineet",
-    "url": "https://www.youtube.com/watch?v=1lYH2GHH-NQ",
+    "titulo": "RabbitMQ vs Kafka: qual é melhor para sua aplicação?",
+    "canal": "Lucas Gertel",
+    "url": "https://www.youtube.com/watch?v=xW34VRLErmU",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Engenharia de Software",
@@ -78,7 +86,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=nmP_b-5kN_g",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Engenharia de Software",
@@ -87,7 +96,8 @@
     "canal": "Coisa de Concurseiro",
     "url": "https://www.youtube.com/watch?v=ydZmzyHKf9k",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Engenharia de Software",
@@ -96,7 +106,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=Nv_xIpZTsjw",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Linguagens e Tecnologias de Programação",
@@ -105,7 +116,8 @@
     "canal": "Fala Guys",
     "url": "https://www.youtube.com/watch?v=zX4MUO3wwSg",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Linguagens e Tecnologias de Programação",
@@ -114,7 +126,8 @@
     "canal": "Área Tech Angola",
     "url": "https://www.youtube.com/watch?v=nisV8nojubI",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Linguagens e Tecnologias de Programação",
@@ -123,7 +136,8 @@
     "canal": "Desvendando o Código",
     "url": "https://www.youtube.com/watch?v=liXX1AoAGZI",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Linguagens e Tecnologias de Programação",
@@ -132,7 +146,8 @@
     "canal": "DATA ICMC",
     "url": "https://www.youtube.com/watch?v=AQT1yLwHlnA",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Bancos de Dados",
@@ -141,16 +156,18 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=pPTgVUnsztk",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Bancos de Dados",
     "assunto": "Normalização (inglês)",
-    "titulo": "Normalização 1NF–3NF",
-    "canal": "Learn With Jaby",
-    "url": "https://www.youtube.com/watch?v=pfC2o9Eq1i4",
+    "titulo": "Modelagem de bancos de dados: normalização e formas normais (curso completo)",
+    "canal": "Bóson Treinamentos",
+    "url": "https://www.youtube.com/watch?v=Kd1yqYjylCg",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Bancos de Dados",
@@ -159,7 +176,8 @@
     "canal": "Talk Sudoers",
     "url": "https://www.youtube.com/watch?v=t1CZ05n-Zn0",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Bancos de Dados",
@@ -168,7 +186,8 @@
     "canal": "Plinio Vilela",
     "url": "https://www.youtube.com/watch?v=fwwul3eA3B0",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Bancos de Dados",
@@ -177,16 +196,18 @@
     "canal": "Hashtag Programação",
     "url": "https://www.youtube.com/watch?v=8cIqYHwoDgE",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Computação em Nuvem",
     "assunto": "IaaS/PaaS/SaaS (inglês)",
-    "titulo": "IaaS vs PaaS vs SaaS vs Serverless, Explained in 4 Minutes",
-    "canal": "",
-    "url": "https://www.youtube.com/watch?v=8h9H5sPjyn4",
+    "titulo": "Computação em nuvem: IaaS, PaaS e SaaS para concursos",
+    "canal": "Rodrigo Schaeffer",
+    "url": "https://www.youtube.com/watch?v=Dzs3asIlkYk",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Segurança da Informação",
@@ -195,7 +216,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=fw-7qr9QFGA",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Segurança da Informação",
@@ -204,7 +226,8 @@
     "canal": "Simplifica Concursos",
     "url": "https://www.youtube.com/watch?v=LIHUd_y_u0g",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Segurança da Informação",
@@ -213,7 +236,8 @@
     "canal": "Kultivi",
     "url": "https://www.youtube.com/watch?v=PN4HBVoLa80",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Segurança da Informação",
@@ -222,7 +246,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=KlUnKprZpt0",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Redes de Computadores",
@@ -231,16 +256,19 @@
     "canal": "Obed's Cybersecurity's Channel",
     "url": "https://www.youtube.com/watch?v=yIWoiI4bZzE",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "en",
+    "complementar": 1
   },
   {
     "disciplina": "Redes de Computadores",
     "assunto": "VLAN 802.1Q (inglês)",
-    "titulo": "VLAN tutorial",
-    "canal": "",
-    "url": "https://www.youtube.com/watch?v=NmWi1IdZXJA",
+    "titulo": "O que é e como criar VLANs (aula prática)",
+    "canal": "Instrutor Henrique Morais",
+    "url": "https://www.youtube.com/watch?v=ms5e1A0BxcI",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Redes de Computadores",
@@ -249,7 +277,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=O3lMudUEGGA",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Sistemas Operacionais",
@@ -258,7 +287,8 @@
     "canal": "Tecnologia WS",
     "url": "https://www.youtube.com/watch?v=xX5-8uPyh3I",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Sistemas Operacionais",
@@ -267,16 +297,18 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=B_UyIr5PV5o",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Armazenamento de Dados",
     "assunto": "RAID (inglês)",
-    "titulo": "RAID 0/1/5/6/10 explicado",
-    "canal": "10-Minute IT Roadmap",
-    "url": "https://www.youtube.com/watch?v=WgOtx4hrW_Y",
+    "titulo": "Arranjos RAID: níveis 0, 1, 5, 6 e 10",
+    "canal": "Storage NAS",
+    "url": "https://www.youtube.com/watch?v=jyGbPN8J0cM",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Armazenamento de Dados",
@@ -285,7 +317,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=R4oIW8YGYCU",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Gestão de TI",
@@ -294,7 +327,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=C8DgXbFFOOw",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Gestão de TI",
@@ -303,7 +337,8 @@
     "canal": "",
     "url": "https://www.youtube.com/watch?v=51WhFRPXhaQ",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "DevOps",
@@ -312,7 +347,8 @@
     "canal": "TBX Tech",
     "url": "https://www.youtube.com/watch?v=wBRiqHT0024",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "DevOps",
@@ -321,7 +357,8 @@
     "canal": "Entenda Tec",
     "url": "https://www.youtube.com/watch?v=6B8hUHHQ-IM",
     "nivel": "",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -330,7 +367,8 @@
     "canal": "Estratégia Concursos",
     "url": "https://www.youtube.com/watch?v=lG9WB55XMEM",
     "nivel": "FGV",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -339,7 +377,8 @@
     "canal": "Grifo + Simplifica Video aulas",
     "url": "https://www.youtube.com/watch?v=q27Dl7b_p1w",
     "nivel": "FGV",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -348,7 +387,8 @@
     "canal": "Clube das Questões",
     "url": "https://www.youtube.com/watch?v=476ENB8VFYs",
     "nivel": "FGV",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -357,7 +397,8 @@
     "canal": "Concurso para Polícia",
     "url": "https://www.youtube.com/watch?v=tJj1kUrXFW0",
     "nivel": "FGV",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -366,7 +407,8 @@
     "canal": "Andresan Cursos e Concursos",
     "url": "https://www.youtube.com/watch?v=Qo1LHWMi1v8",
     "nivel": "FGV",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
   },
   {
     "disciplina": "Língua Portuguesa",
@@ -375,6 +417,17 @@
     "canal": "Cursos do Portal",
     "url": "https://www.youtube.com/watch?v=BUSBdor5ouQ",
     "nivel": "FGV",
-    "duracao": ""
+    "duracao": "",
+    "idioma": "pt"
+  },
+  {
+    "disciplina": "Redes de Computadores",
+    "assunto": "Curso completo de redes (playlist)",
+    "titulo": "Curso de Redes de Computadores (playlist completa)",
+    "canal": "Bóson Treinamentos",
+    "url": "https://www.youtube.com/playlist?list=PLucm8g_ezqNpGh95n-OdEk06ity7YYfvU",
+    "nivel": "",
+    "duracao": "",
+    "idioma": "pt"
   }
 ]

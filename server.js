@@ -16,7 +16,7 @@ db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS disciplinas(id INTEGER PRIMARY KEY, nome TEXT, perfil TEXT, peso INTEGER DEFAULT 1, ordem INTEGER);
 CREATE TABLE IF NOT EXISTS assuntos(id INTEGER PRIMARY KEY, disciplina_id INTEGER REFERENCES disciplinas(id), nome TEXT, ordem INTEGER, estudado INTEGER DEFAULT 0, revisado INTEGER DEFAULT 0);
-CREATE TABLE IF NOT EXISTS aulas(id INTEGER PRIMARY KEY, disciplina TEXT, assunto TEXT, titulo TEXT, canal TEXT, url TEXT, duracao TEXT, nivel TEXT, complementar INTEGER DEFAULT 0, status TEXT DEFAULT 'nao_iniciada');
+CREATE TABLE IF NOT EXISTS aulas(id INTEGER PRIMARY KEY, disciplina TEXT, assunto TEXT, titulo TEXT, canal TEXT, url TEXT, duracao TEXT, nivel TEXT, complementar INTEGER DEFAULT 0, status TEXT DEFAULT 'nao_iniciada', idioma TEXT DEFAULT 'pt');
 CREATE TABLE IF NOT EXISTS questoes(id INTEGER PRIMARY KEY, disciplina TEXT, assunto TEXT, perfil TEXT, dificuldade TEXT, enunciado TEXT, alternativas TEXT, correta INTEGER, explicacao TEXT, distratores TEXT, origem TEXT DEFAULT 'Inédita IA — estilo FGV');
 CREATE TABLE IF NOT EXISTS respostas(id INTEGER PRIMARY KEY, questao_id INTEGER, escolha INTEGER, acertou INTEGER, modo TEXT, criado_em TEXT DEFAULT (datetime('now','localtime')));
 CREATE TABLE IF NOT EXISTS flashcards(id INTEGER PRIMARY KEY, disciplina TEXT, assunto TEXT, frente TEXT, verso TEXT, ef REAL DEFAULT 2.5, repeticoes INTEGER DEFAULT 0, intervalo INTEGER DEFAULT 0, proxima_revisao TEXT DEFAULT (date('now','localtime')), erros INTEGER DEFAULT 0, revisoes INTEGER DEFAULT 0);
@@ -47,6 +47,7 @@ function seedIfEmpty(){
   db.exec('COMMIT');
 }
 seedIfEmpty();
+try{ db.exec("ALTER TABLE aulas ADD COLUMN idioma TEXT DEFAULT 'pt'"); }catch{}
 function seedSync(){ // atualizações do seed entram em bancos já criados, sem tocar no progresso
   const ler=f=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'seed',f),'utf8'))}catch{return[]}};
   const tem=(sql,...a)=>!!db.prepare(sql).get(...a);
@@ -59,9 +60,21 @@ function seedSync(){ // atualizações do seed entram em bancos já criados, sem
         if(!tem('SELECT id FROM assuntos WHERE disciplina_id=? AND nome=?',disc.id,nome))
           db.prepare('INSERT INTO assuntos(disciplina_id,nome,ordem) VALUES (?,?,?)').run(disc.id,nome,j); });
     });
-    ler('aulas.json').forEach(a=>{ if(a.url&&!tem('SELECT id FROM aulas WHERE url=?',a.url))
-      db.prepare('INSERT INTO aulas(disciplina,assunto,titulo,canal,url,duracao,nivel,complementar) VALUES (?,?,?,?,?,?,?,?)')
-        .run(a.disciplina||'',a.assunto||'',a.titulo,a.canal||'',a.url,a.duracao||'',a.nivel||'',a.complementar?1:0); });
+    // aulas em inglês substituídas por equivalentes em português: troca no lugar, mantendo o status
+    const trocasAula={'https://www.youtube.com/watch?v=1lYH2GHH-NQ':'https://www.youtube.com/watch?v=xW34VRLErmU',
+      'https://www.youtube.com/watch?v=pfC2o9Eq1i4':'https://www.youtube.com/watch?v=Kd1yqYjylCg',
+      'https://www.youtube.com/watch?v=8h9H5sPjyn4':'https://www.youtube.com/watch?v=Dzs3asIlkYk',
+      'https://www.youtube.com/watch?v=WgOtx4hrW_Y':'https://www.youtube.com/watch?v=jyGbPN8J0cM',
+      'https://www.youtube.com/watch?v=NmWi1IdZXJA':'https://www.youtube.com/watch?v=ms5e1A0BxcI'};
+    Object.entries(trocasAula).forEach(([velha,nova])=>{
+      if(tem('SELECT id FROM aulas WHERE url=?',velha)&&!tem('SELECT id FROM aulas WHERE url=?',nova))
+        db.prepare('UPDATE aulas SET url=? WHERE url=?').run(nova,velha); });
+    ler('aulas.json').forEach(a=>{ if(!a.url) return;
+      const ex=db.prepare('SELECT id FROM aulas WHERE url=?').get(a.url);
+      if(!ex) db.prepare('INSERT INTO aulas(disciplina,assunto,titulo,canal,url,duracao,nivel,complementar,idioma) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(a.disciplina||'',a.assunto||'',a.titulo,a.canal||'',a.url,a.duracao||'',a.nivel||'',a.complementar?1:0,a.idioma||'pt');
+      else db.prepare('UPDATE aulas SET titulo=?,canal=?,idioma=?,complementar=? WHERE id=?')
+        .run(a.titulo,a.canal||'',a.idioma||'pt',a.complementar?1:0,ex.id); });
     ler('questoes.json').forEach(q=>{ if(q.enunciado&&!tem('SELECT id FROM questoes WHERE enunciado=?',q.enunciado))
       db.prepare('INSERT INTO questoes(disciplina,assunto,perfil,dificuldade,enunciado,alternativas,correta,explicacao,distratores,origem) VALUES (?,?,?,?,?,?,?,?,?,?)')
         .run(q.disciplina,q.assunto,q.perfil||'geral',q.dificuldade||'media',q.enunciado,JSON.stringify(q.alternativas),q.correta,q.explicacao||'',q.distratores||'',q.origem||'Inédita IA — estilo FGV'); });
@@ -96,8 +109,7 @@ function dashboard(){
     .map(r=>{ const q=db.prepare('SELECT COUNT(*) t, COALESCE(SUM(acertou),0) a FROM respostas r JOIN questoes q ON q.id=r.questao_id WHERE q.disciplina=?').get(r.nome);
       return {...r, questoes:q.t, acertos:q.a, pctAcerto:q.t?Math.round(100*q.a/q.t):null}; });
   const recomendacao = porDisc.filter(r=>r.estudados<r.assuntos)
-    .sort((a,b)=>((a.nome==='Língua Portuguesa'?0:1)-(b.nome==='Língua Portuguesa'?0:1))
-      || ((a.pctAcerto??50)-(b.pctAcerto??50)) || (a.estudados/a.assuntos)-(b.estudados/b.assuntos))[0] || null;
+    .sort((a,b)=>((a.pctAcerto??50)-(b.pctAcerto??50)) || (a.estudados/a.assuntos)-(b.estudados/b.assuntos))[0] || null;
   const flashHoje = db.prepare("SELECT COUNT(*) c FROM flashcards WHERE proxima_revisao<=date('now','localtime')").get().c;
   return { settings:s, editalPct: totAss?Math.round(100*estAss/totAss):0, assuntosTotal:totAss, assuntosEstudados:estAss,
     aulasTotal:aulas.total, aulasConcluidas:aulas.concluidas||0, questoesRespondidas:resp.total, acertos:resp.acertos,
@@ -152,7 +164,7 @@ async function api(req,res,url){
       if(q.get('disciplina')){sql+=' AND disciplina=?';args.push(q.get('disciplina'));}
       if(q.get('busca')){sql+=' AND (titulo LIKE ? OR assunto LIKE ? OR canal LIKE ? OR disciplina LIKE ?)';const t='%'+q.get('busca')+'%';args.push(t,t,t,t);}
       if(q.get('status')){sql+=' AND status=?';args.push(q.get('status'));}
-      return json(res,200,db.prepare(sql+" ORDER BY complementar,(disciplina='Língua Portuguesa') DESC,disciplina,titulo").all(...args)); }
+      return json(res,200,db.prepare(sql+" ORDER BY (idioma='pt') DESC,complementar,disciplina,titulo").all(...args)); }
     if((mm=p.match(/^\/api\/aulas\/(\d+)\/status$/))&&m==='POST'){ const b=await lerBody(req);
       if(!['nao_iniciada','em_andamento','concluida'].includes(b.status)) return json(res,400,{erro:'status inválido'});
       const a=db.prepare('SELECT * FROM aulas WHERE id=?').get(mm[1]); if(!a) return json(res,404,{erro:'aula não encontrada'});

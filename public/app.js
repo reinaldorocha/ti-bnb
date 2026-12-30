@@ -70,19 +70,21 @@ window.irErradas=()=>{location.hash='erradas';};
 window.irSimulado=()=>{location.hash='simulados';};
 
 async function vAulas(minha){
-  el.innerHTML=`<h1>Videoaulas</h1><p class="sub">Aulas gratuitas do YouTube mapeadas aos assuntos. Marque o status — fica salvo.</p>
+  el.innerHTML=`<h1>Videoaulas</h1><p class="sub">Aulas gratuitas do YouTube, <strong>em português primeiro</strong>. Marque o status — fica salvo.</p>
   <div class="linha"><input id="buscaAula" placeholder="Buscar aula, assunto ou canal…">
   <select id="statusAula"><option value="">Todos os status</option><option value="nao_iniciada">Não iniciada</option><option value="em_andamento">Em andamento</option><option value="concluida">Concluída</option></select></div>
+  <label class="diaCheck" style="margin-top:8px"><input type="checkbox" id="soPortugues" checked> 🇧🇷 Só aulas em português</label>
   <div id="listaAulas" style="margin-top:14px"></div>`;
   let seqAula=0;
   const carregar=async()=>{const minhaSeq=++seqAula;const busca=$('#buscaAula')?.value||'',status=$('#statusAula')?.value||'';
     const qs=new URLSearchParams({busca,status});
     let aulas=await api('/api/aulas?'+qs);let avisoAula='';
+    if($('#soPortugues')?.checked)aulas=aulas.filter(a=>a.idioma!=='en');
     if(!aulas.length&&busca){avisoAula=`<div class="aviso">Nenhuma aula mapeada para “${esc(busca)}” ainda — mostrando todas as aulas.</div>`;
-      aulas=await api('/api/aulas?'+new URLSearchParams({status}));}
+      aulas=await api('/api/aulas?'+new URLSearchParams({status}));if($('#soPortugues')?.checked)aulas=aulas.filter(a=>a.idioma!=='en');}
     if(minhaSeq!==seqAula||!$('#listaAulas'))return;
     $('#listaAulas').innerHTML=avisoAula+(aulas.length?aulas.map(a=>`<div class="card" style="margin:10px 0">
-      <span class="tag">${esc(a.disciplina)}</span> ${a.disciplina==='Língua Portuguesa'?'<span class="tag verde">⭐ prioridade</span>':''} ${a.complementar?'<span class="tag amarelo">complementar — não constou no edital TI 2022</span>':''}
+      <span class="tag">${esc(a.disciplina)}</span> ${a.idioma==='en'?'<span class="tag amarelo">🇺🇸 inglês</span>':'<span class="tag verde">🇧🇷 português</span>'} ${a.complementar?'<span class="tag amarelo">complementar — não constou no edital TI 2022</span>':''}
       <span class="tag tagStatus ${a.status==='concluida'?'verde':a.status==='em_andamento'?'amarelo':''}">${rot(a.status)}</span>
       <h3 style="margin-top:8px">${esc(a.titulo)}</h3><div class="muted">${esc(a.assunto)}${a.canal?' · '+esc(a.canal):''}${a.duracao?' · '+esc(a.duracao):''}${a.nivel?' · '+esc(a.nivel):''}</div>
       <div class="linha" style="margin-top:10px"><a class="btn" style="text-decoration:none;text-align:center" href="${esc(a.url)}" target="_blank" rel="noopener">▶ ASSISTIR AULA</a>
@@ -90,7 +92,7 @@ async function vAulas(minha){
       :'<div class="aviso">Nenhuma aula encontrada com esse filtro.</div>');};
   if(sessionStorage.buscaAula){$('#buscaAula').value=sessionStorage.buscaAula;sessionStorage.removeItem('buscaAula');}
   let debAula;$('#buscaAula').oninput=()=>{clearTimeout(debAula);debAula=setTimeout(carregar,250);};
-  $('#statusAula').onchange=carregar;carregar();}
+  $('#statusAula').onchange=carregar;$('#soPortugues').onchange=carregar;carregar();}
 window.statusAula=acao(async(id,status,sel)=>{await api(`/api/aulas/${id}/status`,{status});
   const tag=sel?.closest('.card')?.querySelector('.tagStatus');
   if(tag){tag.textContent=rot(status);tag.className='tag tagStatus '+(status==='concluida'?'verde':status==='em_andamento'?'amarelo':'');}
@@ -224,23 +226,37 @@ function atalhosCron(t){
   return `<button class="btn sec mini" data-t="${disc}" onclick="irAula(this.dataset.t)">🎬 Aula</button><button class="btn sec mini" data-d="${disc}" data-a="${ass}" onclick="irQuestoes(this.dataset.d,this.dataset.a)">✍️ Questões</button><button class="btn sec mini" onclick="irRevisao()">🃏 Revisão</button>`;}
 async function vCronograma(){const tarefas=await api('/api/cronograma');
   const diasNomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  el.innerHTML=`<h1>Cronograma inteligente</h1><p class="sub">Prioridade: <strong>Língua Portuguesa primeiro</strong>, depois as específicas. Revisões diárias e simulado no último dia.</p>
+  const fmt=d=>d.split('-').reverse().join('/');
+  const hojeIso=new Date().toLocaleDateString('en-CA');
+  const assuntosPlano=new Set(tarefas.filter(t=>t.tipo==='estudo').map(t=>t.assunto_id)).size;
+  const datas=[...new Set(tarefas.map(t=>t.data))].sort();
+  const semanas={};
+  tarefas.forEach(t=>{const d=new Date(t.data+'T12:00');const seg=new Date(d);seg.setDate(d.getDate()-((d.getDay()+6)%7));
+    const chave=seg.toLocaleDateString('en-CA');(semanas[chave]=semanas[chave]||[]).push(t);});
+  const chavesSemana=Object.keys(semanas).sort();
+  const feitas=tarefas.filter(t=>t.feito).length;
+  el.innerHTML=`<h1>Cronograma — zerar o edital</h1><p class="sub">Plano completo até acabar <strong>todos os assuntos pendentes</strong>: específicas primeiro, revisão todo dia de estudo e simulado semanal.</p>
+  ${tarefas.length?`<div class="card"><strong>${assuntosPlano} assuntos</strong> no plano · <strong>${chavesSemana.length} semanas</strong> · término previsto <strong>${fmt(datas[datas.length-1])}</strong> · ${feitas}/${tarefas.length} tarefas feitas
+  <div style="margin-top:8px">${barra(tarefas.length?Math.round(100*feitas/tarefas.length):0)}</div></div>`:''}
   <div class="card"><label>Horas por dia</label><input id="cHoras" type="number" min="1" max="12" value="${esc(settings.horas_dia||2)}" style="max-width:140px">
   <label>Dias de estudo</label><div class="diasSemana">${diasNomes.map((n,i)=>`<label class="diaCheck"><input type="checkbox" class="cDia" value="${i}" ${(settings.dias_semana||'1,2,3,4,5,6').split(',').includes(String(i))?'checked':''}> ${n}</label>`).join('')}</div>
-  <button class="btn" id="gerarCron" style="margin-top:12px">Gerar / reorganizar</button>
-  <p class="muted">Reorganizar mantém as tarefas já feitas e redistribui as pendentes a partir de hoje.</p></div>
-  <div id="listaCron" style="margin-top:14px">${tarefas.length?Object.entries(tarefas.reduce((g,t)=>{(g[t.data]=g[t.data]||[]).push(t);return g;},{}))
-    .map(([data,ts])=>`<div class="card" style="margin:10px 0"><h3>${diasNomes[new Date(data+'T12:00').getDay()]} · ${data.split('-').reverse().join('/')}</h3>
-    ${ts.map(t=>`<div class="tarefaCron"><label style="color:var(--texto);font-size:14px"><input class="check" type="checkbox" ${t.feito?'checked':''} onchange="feitoCron(${t.id},this.checked)"> <span class="tag">${esc(rot(t.tipo))}</span> ${t.feito?'<s>':''}${esc(t.titulo)}${t.feito?'</s>':''}</label>
-      <span class="atalhos">${atalhosCron(t)}</span></div>`).join('')}</div>`).join('')
-    :'<div class="aviso">Nenhum plano ainda. Informe suas horas e clique em “Gerar / reorganizar”.</div>'}</div>`;
+  <button class="btn" id="gerarCron" style="margin-top:12px">Gerar plano completo / reorganizar</button>
+  <p class="muted">Reorganizar mantém as tarefas já feitas e redistribui tudo o que falta a partir de hoje, até zerar o edital. Mais horas por dia = termina antes.</p></div>
+  <div id="listaCron" style="margin-top:14px">${tarefas.length?chavesSemana.map((chave,si)=>{
+    const ts=semanas[chave];const porData={};ts.forEach(t=>{(porData[t.data]=porData[t.data]||[]).push(t);});
+    const aberta=si<2||ts.some(t=>t.data===hojeIso);
+    return `<details class="card" style="margin:10px 0" ${aberta?'open':''}><summary style="cursor:pointer;font-weight:700">Semana ${si+1} · ${fmt(chave)} — ${ts.filter(t=>t.tipo==='estudo').length} assuntos · ${ts.filter(t=>t.feito).length}/${ts.length} feitas</summary>
+    ${Object.entries(porData).map(([data,dts])=>`<div style="margin-top:12px"><h3>${diasNomes[new Date(data+'T12:00').getDay()]} · ${fmt(data)}${data===hojeIso?' · <span class="tag verde">hoje</span>':''}</h3>
+    ${dts.map(t=>`<div class="tarefaCron"><label style="color:var(--texto);font-size:14px"><input class="check" type="checkbox" ${t.feito?'checked':''} onchange="feitoCron(${t.id},this.checked)"> <span class="tag">${esc(rot(t.tipo))}</span> ${t.feito?'<s>':''}${esc(t.titulo)}${t.feito?'</s>':''}</label>
+      <span class="atalhos">${atalhosCron(t)}</span></div>`).join('')}</div>`).join('')}</details>`;}).join('')
+    :'<div class="aviso">Nenhum plano ainda. Informe suas horas e clique em “Gerar plano completo”.</div>'}</div>`;
   $('#gerarCron').onclick=acao(async()=>{const dias=[...document.querySelectorAll('.cDia:checked')].map(c=>c.value).join(',');
     if(!dias){toast('Selecione pelo menos um dia de estudo.');return;}
     const btn=$('#gerarCron');btn.disabled=true;btn.textContent='Gerando…';
     try{settings=await api('/api/settings',{horas_dia:$('#cHoras').value,dias_semana:dias});
       await api('/api/cronograma/gerar',{horas_dia:Number($('#cHoras').value),dias_semana:dias});
-      toast('Cronograma gerado ✔');rotear(true);}
-    finally{btn.disabled=false;btn.textContent='Gerar / reorganizar';}});}
+      toast('Plano completo gerado ✔');rotear(true);}
+    finally{btn.disabled=false;btn.textContent='Gerar plano completo / reorganizar';}});}
 window.feitoCron=acao(async(id,feito)=>{await api('/api/cronograma/'+id,{feito});});
 
 async function vStats(){const s=await api('/api/estatisticas');const hist=await api('/api/historico');
