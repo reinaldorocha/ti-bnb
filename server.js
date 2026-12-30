@@ -23,7 +23,6 @@ CREATE TABLE IF NOT EXISTS flashcards(id INTEGER PRIMARY KEY, disciplina TEXT, a
 CREATE TABLE IF NOT EXISTS simulados(id INTEGER PRIMARY KEY, perfil TEXT, total INTEGER, acertos INTEGER, duracao_seg INTEGER, detalhe TEXT, criado_em TEXT DEFAULT (datetime('now','localtime')));
 CREATE TABLE IF NOT EXISTS cronograma(id INTEGER PRIMARY KEY, data TEXT, tipo TEXT, titulo TEXT, disciplina TEXT, assunto_id INTEGER, feito INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS xp(id INTEGER PRIMARY KEY, tipo TEXT, pontos INTEGER, criado_em TEXT DEFAULT (datetime('now','localtime')));
-CREATE TABLE IF NOT EXISTS chat(id INTEGER PRIMARY KEY, role TEXT, content TEXT, criado_em TEXT DEFAULT (datetime('now','localtime')));
 CREATE TABLE IF NOT EXISTS atividade(data TEXT PRIMARY KEY);
 `);
 const hoje = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD local
@@ -203,20 +202,6 @@ async function api(req,res,url){
       return json(res,200,{porDisciplina:porDisc,porAssunto,evolucao}); }
     if(p==='/api/biblioteca'){ const ler=f=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'seed',f),'utf8'))}catch{return[]}};
       return json(res,200,{links:ler('biblioteca.json'),github:ler('github.json')}); }
-    if(p==='/api/professor/status') return json(res,200,{configurado:!!process.env.OPENAI_API_KEY,modelo:process.env.OPENAI_MODEL||'gpt-4o-mini',
-      historico:db.prepare('SELECT * FROM chat ORDER BY id DESC LIMIT 50').all().reverse()});
-    if(p==='/api/professor'&&m==='POST'){ const b=await lerBody(req);
-      if(!process.env.OPENAI_API_KEY) return json(res,400,{erro:'Professor de IA não configurado: defina OPENAI_API_KEY no arquivo .env (veja .env.example) e reinicie o servidor.'});
-      if(!b.mensagem) return json(res,400,{erro:'mensagem vazia'});
-      db.prepare('INSERT INTO chat(role,content) VALUES (?,?)').run('user',b.mensagem);
-      const hist=db.prepare('SELECT role,content FROM chat ORDER BY id DESC LIMIT 12').all().reverse();
-      const base=(process.env.OPENAI_BASE_URL||'https://api.openai.com/v1').replace(/\/$/,'');
-      const resp=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.OPENAI_API_KEY},
-        body:JSON.stringify({model:process.env.OPENAI_MODEL||'gpt-4o-mini',messages:[{role:'system',content:'Você é professor preparatório para o concurso de TI do Banco do Nordeste (BNB). Edital 2027 (FGV) ainda não publicado; referência histórica é o edital 1/2022 Cebraspe (perfis Desenvolvimento de Sistemas e Infraestrutura/Segurança). Responda em pt-BR, didático, sem inventar dados do edital novo.'},...hist]})});
-      if(!resp.ok) return json(res,502,{erro:'Falha na API de IA: HTTP '+resp.status});
-      const dados=await resp.json(); const texto=dados.choices?.[0]?.message?.content||'(sem resposta)';
-      db.prepare('INSERT INTO chat(role,content) VALUES (?,?)').run('assistant',texto);
-      return json(res,200,{resposta:texto}); }
     if(p==='/api/backup'){ const dump={exportado_em:new Date().toISOString(),settings:getSettings(),
       assuntos:db.prepare('SELECT a.nome,d.nome disciplina,a.estudado,a.revisado FROM assuntos a JOIN disciplinas d ON d.id=a.disciplina_id').all(),
       aulas:db.prepare('SELECT titulo,url,status FROM aulas').all(),
@@ -227,7 +212,7 @@ async function api(req,res,url){
       return res.end(JSON.stringify(dump,null,2)); }
     if(p==='/api/reset'&&m==='POST'){ const b=await lerBody(req);
       if(b.confirmar!=='RESETAR') return json(res,400,{erro:'confirmação inválida'});
-      db.exec(`DELETE FROM respostas;DELETE FROM simulados;DELETE FROM cronograma;DELETE FROM xp;DELETE FROM chat;DELETE FROM atividade;
+      db.exec(`DELETE FROM respostas;DELETE FROM simulados;DELETE FROM cronograma;DELETE FROM xp;DELETE FROM atividade;
         UPDATE assuntos SET estudado=0,revisado=0;UPDATE aulas SET status='nao_iniciada';
         UPDATE flashcards SET ef=2.5,repeticoes=0,intervalo=0,erros=0,revisoes=0,proxima_revisao=date('now','localtime');`);
       return json(res,200,{ok:true}); }

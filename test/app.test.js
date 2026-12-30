@@ -45,7 +45,6 @@ test('flashcard revisar agenda próxima revisão',async()=>{
 test('cronograma via API e edital',async()=>{
   const r=await post('/api/cronograma/gerar',{horas_dia:2,dias_semana:'1,2,3,4,5'}); assert.ok(r.tarefas>0);
   const ed=await get('/api/edital'); assert.ok(ed.length>=6); assert.ok(ed[0].assuntos.length>=1); });
-test('professor sem chave não finge responder',async()=>{
-  const st=await get('/api/professor/status');
-  if(!st.configurado){ const r=await fetch(base+'/api/professor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagem:'oi'})});
-    assert.equal(r.status,400); } });
+test('backup exporta progresso em JSON',async()=>{
+  const r=await fetch(base+'/api/backup'); assert.equal(r.status,200);
+  const dump=await r.json(); assert.ok(dump.settings); assert.ok(Array.isArray(dump.respostas)); });

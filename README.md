@@ -13,7 +13,7 @@ Plataforma pessoal de preparação para o concurso de **Tecnologia da Informaç�
 - **Simulados** — modo FGV estimado (múltipla escolha, cronômetro, relatório) + explicação da estrutura Cebraspe 2022 com link para as provas oficiais.
 - **Flashcards** — repetição espaçada SM-2, criação manual e importação (`frente;verso` por linha).
 - **Cronograma inteligente** — gera a semana a partir das suas horas/dias, com revisões e simulado; reorganiza mantendo o que já foi feito.
-- **Estatísticas, Biblioteca, catálogo GitHub, Professor de IA (opcional) e Configurações** com exportação de backup e reset.
+- **Estatísticas, Biblioteca, catálogo GitHub e Configurações** com exportação de backup e reset.
 
 ## Como rodar
 
@@ -36,17 +36,13 @@ Copie `.env.example` para `.env` (tudo opcional):
 |---|---|---|
 | `PORT` | `3000` | porta do servidor |
 | `DB_PATH` | `./data/bnb.db` | arquivo do banco SQLite |
-| `OPENAI_API_KEY` | — | ativa o Professor de IA (OpenAI ou API compatível) |
-| `OPENAI_MODEL` | `gpt-4o-mini` | modelo do Professor de IA |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | base da API compatível |
 
-Sem `OPENAI_API_KEY`, a tela do Professor de IA mostra as instruções de configuração e não finge responder.
 
 ## Deploy numa VPS
 
 ```bash
 git clone <seu-repo> ti-bnb && cd ti-bnb
-cp .env.example .env   # ajuste PORT e, se quiser, a chave de IA
+cp .env.example .env   # ajuste a PORT se quiser
 node server.js
 ```
 

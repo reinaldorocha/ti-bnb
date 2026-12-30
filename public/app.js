@@ -4,7 +4,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const barra=(pct,cls='')=>`<div class="barra"><div class="${cls||(pct>=70?'':pct>=40?'amarelo':'vermelho')}" style="width:${Math.min(100,pct||0)}%"></div></div>`;
 const corPct=p=>p===null?'':p>=70?'verde':p>=40?'amarelo':'vermelho';
 let settings={};
-const VIEWS=[['dashboard','🏠 Dashboard'],['edital','📋 Edital verticalizado'],['aulas','🎬 Videoaulas'],['questoes','✍️ Questões'],['erradas','❌ Questões erradas'],['simulados','⏱️ Simulados'],['flashcards','🃏 Flashcards'],['cronograma','🗓️ Cronograma'],['estatisticas','📊 Estatísticas'],['biblioteca','📚 Biblioteca'],['github','🐙 GitHub'],['professor','🤖 Professor de IA'],['config','⚙️ Configurações']];
+const VIEWS=[['dashboard','🏠 Dashboard'],['edital','📋 Edital verticalizado'],['aulas','🎬 Videoaulas'],['questoes','✍️ Questões'],['erradas','❌ Questões erradas'],['simulados','⏱️ Simulados'],['flashcards','🃏 Flashcards'],['cronograma','🗓️ Cronograma'],['estatisticas','📊 Estatísticas'],['biblioteca','📚 Biblioteca'],['github','🐙 GitHub'],['config','⚙️ Configurações']];
 $('#nav').innerHTML=VIEWS.map(([id,n])=>`<button data-v="${id}">${n}</button>`).join('');
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;$('#sidebar').classList.remove('aberto');}};
 $('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('aberto');
@@ -17,7 +17,7 @@ function rotear(){const v=(location.hash||'#dashboard').slice(1);
   el.innerHTML='<div class="carregando">Carregando…</div>';
   ({dashboard:vDashboard,edital:vEdital,aulas:vAulas,questoes:()=>vQuestoes('treino'),erradas:()=>vQuestoes('erradas'),
     simulados:vSimulados,flashcards:vFlash,cronograma:vCronograma,estatisticas:vStats,biblioteca:vBiblioteca,
-    github:vGithub,professor:vProfessor,config:vConfig}[v]||vDashboard)().catch(e=>el.innerHTML=`<div class="aviso">Erro: ${esc(e.message)}</div>`);}
+    github:vGithub,config:vConfig}[v]||vDashboard)().catch(e=>el.innerHTML=`<div class="aviso">Erro: ${esc(e.message)}</div>`);}
 const AVISO_EDITAL=`<div class="aviso"><strong>Concurso BNB 2027 confirmado</strong> (banca FGV; Especialista Técnico – Analista de Sistema: 110 vagas + 330 CR; remuneração a partir de R$ 7.584,43; 1º semestre de 2027), mas <strong>sem edital publicado</strong>. A trilha abaixo usa o <strong>edital de referência nº 1/2022 (Cebraspe)</strong> como base histórica — aguardando o edital FGV 2027.</div>`;
 
 async function vDashboard(){const d=await api('/api/dashboard');
@@ -196,19 +196,6 @@ async function vGithub(){const b=await api('/api/biblioteca');
   <div class="grid">${b.github.map(g=>`<div class="card"><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.nome)}</a></h3>
    <p class="muted">${esc(g.descricao)}</p><span class="tag">${esc(g.linguagem)}</span> <span class="tag">★ ${esc(g.estrelas)}</span> <span class="tag">${esc(g.licenca)}</span>
    <p><strong>Veredito:</strong> ${esc(g.veredito)}</p></div>`).join('')}</div>`;}
-
-async function vProfessor(){const st=await api('/api/professor/status');
-  el.innerHTML=`<h1>Professor de IA</h1><p class="sub">Tire dúvidas de conteúdo. O histórico fica salvo.</p>
-  ${st.configurado?`<p class="muted">Modelo configurado: ${esc(st.modelo)}</p>`
-   :`<div class="aviso"><strong>Não configurado ainda.</strong> Para ativar: copie <code>.env.example</code> para <code>.env</code>, preencha <code>OPENAI_API_KEY</code> com sua chave (OpenAI ou API compatível) e reinicie o servidor com <code>node server.js</code>. Sem chave, o professor não finge responder.</div>`}
-  <div class="chat" id="chat">${st.historico.map(m=>`<div class="msg ${m.role}">${esc(m.content)}</div>`).join('')}</div>
-  <div class="linha" style="margin-top:14px"><input id="msgProf" placeholder="Ex.: explique normalização até a 3FN com um exemplo" ${st.configurado?'':'disabled'}>
-  <button class="btn" id="enviarProf" ${st.configurado?'':'disabled'}>Enviar</button></div>`;
-  const enviar=async()=>{const texto=$('#msgProf').value.trim();if(!texto)return;$('#msgProf').value='';
-    $('#chat').innerHTML+=`<div class="msg user">${esc(texto)}</div><div class="msg assistant" id="pensando">Pensando…</div>`;
-    try{const r=await api('/api/professor',{mensagem:texto});$('#pensando').textContent=r.resposta;}
-    catch(e){$('#pensando').textContent='Erro: '+e.message;}};
-  if(st.configurado){$('#enviarProf').onclick=enviar;$('#msgProf').onkeydown=e=>{if(e.key==='Enter')enviar();};}}
 
 async function vConfig(){settings=await api('/api/settings');
   el.innerHTML=`<h1>Configurações e perfil</h1>

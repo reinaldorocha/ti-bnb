@@ -35,8 +35,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 .alt:hover{border-color:var(--verde)}.alt.certa{border-color:var(--verde);background:rgba(0,166,81,.15)}.alt.errada{border-color:var(--vermelho);background:rgba(229,72,77,.13)}
 .alt.sel{border-color:var(--amarelo)}
 .flash{font-size:20px;text-align:center;padding:34px 18px;min-height:150px;display:flex;align-items:center;justify-content:center}
-.chat{display:flex;flex-direction:column;gap:10px}.msg{max-width:85%;padding:11px 14px;border-radius:14px;white-space:pre-wrap}
-.msg.user{align-self:flex-end;background:var(--verde);color:#fff}.msg.assistant{align-self:flex-start;background:var(--superficie2);border:1px solid var(--borda)}
+
 details.card{margin:10px 0}summary{cursor:pointer;font-weight:600}
 .check{width:auto}.muted{color:var(--muted);font-size:13px}.carregando{color:var(--muted);padding:40px}
 .paleta{display:flex;gap:6px;flex-wrap:wrap}.paleta button{width:38px;height:38px;border-radius:9px;border:1px solid var(--borda);background:var(--superficie2);color:var(--texto)}
