@@ -1,0 +1,12 @@
+services:
+  bnb-ti-master:
+    build: .
+    container_name: bnb-ti-master
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - bnb-data:/app/data
+
+volumes:
+  bnb-data:

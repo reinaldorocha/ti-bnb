@@ -38,7 +38,27 @@ Copie `.env.example` para `.env` (tudo opcional):
 | `DB_PATH` | `./data/bnb.db` | arquivo do banco SQLite |
 
 
-## Deploy numa VPS (Ubuntu/Debian)
+## Deploy com Docker (um comando)
+
+Na VPS (ou no seu PC), com Docker instalado:
+
+```bash
+git clone https://github.com/reinaldorocha/ti-bnb.git && cd ti-bnb && docker compose up -d --build
+```
+
+Pronto: acesse `http://IP-DA-VPS:3000`. O progresso fica no volume Docker
+`bnb-data` e sobrevive a `docker compose down`, rebuild e atualização
+(`git pull && docker compose up -d --build`).
+
+Comandos úteis: `docker compose logs -f` (logs), `docker compose down`
+(parar, sem apagar o volume), `docker compose ps` (status/health).
+
+> O sistema não tem login: não deixe a porta 3000 aberta pra internet sem
+> proteção. Use um proxy com senha na frente (ex.: Caddy, veja
+> `deploy/Caddyfile.example` trocando a porta para 3000), Tailscale/VPN,
+> ou troque o mapeamento para `"127.0.0.1:3000:3000"` e acesse via túnel SSH.
+
+## Deploy numa VPS sem Docker (Ubuntu/Debian)
 
 Pré-requisito: Node.js ≥ 22.5 (`node -v`). Se a VPS tiver Node antigo:
 
