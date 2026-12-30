@@ -47,6 +47,32 @@ function seedIfEmpty(){
   db.exec('COMMIT');
 }
 seedIfEmpty();
+function seedSync(){ // atualizações do seed entram em bancos já criados, sem tocar no progresso
+  const ler=f=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'seed',f),'utf8'))}catch{return[]}};
+  const tem=(sql,...a)=>!!db.prepare(sql).get(...a);
+  db.exec('BEGIN');
+  try{
+    ler('disciplinas.json').forEach((d,i)=>{
+      let disc=db.prepare('SELECT id FROM disciplinas WHERE nome=?').get(d.nome);
+      if(!disc){ const r=db.prepare('INSERT INTO disciplinas(nome,perfil,peso,ordem) VALUES (?,?,?,?)').run(d.nome,d.perfil,d.peso||1,i); disc={id:r.lastInsertRowid}; }
+      (d.assuntos||[]).forEach((a,j)=>{ const nome=typeof a==='string'?a:a.nome;
+        if(!tem('SELECT id FROM assuntos WHERE disciplina_id=? AND nome=?',disc.id,nome))
+          db.prepare('INSERT INTO assuntos(disciplina_id,nome,ordem) VALUES (?,?,?)').run(disc.id,nome,j); });
+    });
+    ler('aulas.json').forEach(a=>{ if(a.url&&!tem('SELECT id FROM aulas WHERE url=?',a.url))
+      db.prepare('INSERT INTO aulas(disciplina,assunto,titulo,canal,url,duracao,nivel,complementar) VALUES (?,?,?,?,?,?,?,?)')
+        .run(a.disciplina||'',a.assunto||'',a.titulo,a.canal||'',a.url,a.duracao||'',a.nivel||'',a.complementar?1:0); });
+    ler('questoes.json').forEach(q=>{ if(q.enunciado&&!tem('SELECT id FROM questoes WHERE enunciado=?',q.enunciado))
+      db.prepare('INSERT INTO questoes(disciplina,assunto,perfil,dificuldade,enunciado,alternativas,correta,explicacao,distratores,origem) VALUES (?,?,?,?,?,?,?,?,?,?)')
+        .run(q.disciplina,q.assunto,q.perfil||'geral',q.dificuldade||'media',q.enunciado,JSON.stringify(q.alternativas),q.correta,q.explicacao||'',q.distratores||'',q.origem||'Inédita IA — estilo FGV'); });
+    ler('flashcards.json').forEach(f=>{ if(f.frente&&!tem('SELECT id FROM flashcards WHERE frente=?',f.frente))
+      db.prepare('INSERT INTO flashcards(disciplina,assunto,frente,verso) VALUES (?,?,?,?)').run(f.disciplina||'',f.assunto||'',f.frente,f.verso); });
+    const defs={nome:'Candidato(a)',perfil_alvo:'ambos',horas_dia:'2',meta_questoes:'20',tema:'escuro',dias_semana:'1,2,3,4,5,6'};
+    Object.entries(defs).forEach(([k,v])=>db.prepare('INSERT OR IGNORE INTO settings(k,v) VALUES (?,?)').run(k,v));
+    db.exec('COMMIT');
+  }catch(e){ db.exec('ROLLBACK'); console.error('seedSync',e); }
+}
+seedSync();
 const getSettings = () => Object.fromEntries(db.prepare('SELECT k,v FROM settings').all().map(r=>[r.k,r.v]));
 const addXP = (tipo,pontos)=>{ db.prepare('INSERT INTO xp(tipo,pontos) VALUES (?,?)').run(tipo,pontos); db.prepare('INSERT OR IGNORE INTO atividade(data) VALUES (?)').run(hoje()); };
 const perfisDoAlvo = alvo => alvo==='desenvolvimento' ? ['geral','desenvolvimento'] : alvo==='infraestrutura' ? ['geral','infraestrutura'] : ['geral','desenvolvimento','infraestrutura'];
@@ -87,16 +113,29 @@ function conquistas(resp,aulas,streak,xp){
 }
 
 const json = (res,code,obj)=>{ res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(obj)); };
-const lerBody = req => new Promise(ok=>{ let b=''; req.on('data',c=>b+=c); req.on('end',()=>{ try{ok(JSON.parse(b||'{}'))}catch{ok({})} }); });
+const lerBody = req => new Promise((ok,rej)=>{ let b='',tam=0;
+  req.on('data',c=>{tam+=c.length; if(tam>1024*1024){rej(Object.assign(new Error('corpo muito grande'),{status:413})); req.destroy();} else b+=c;});
+  req.on('end',()=>{ try{ok(JSON.parse(b||'{}'))}catch{rej(Object.assign(new Error('JSON inválido'),{status:400}));} }); });
 const semGabarito = q => ({...q, alternativas:JSON.parse(q.alternativas), correta:undefined, explicacao:undefined, distratores:undefined});
 
 async function api(req,res,url){
   const p=url.pathname, m=req.method, q=url.searchParams;
   try{
+    if(m==='POST'){
+      const ct=(req.headers['content-type']||'').split(';')[0].trim();
+      if(ct!=='application/json') return json(res,415,{erro:'content-type deve ser application/json'});
+      const origem=req.headers.origin;
+      if(origem){ try{ if(new URL(origem).host!==req.headers.host) return json(res,403,{erro:'origem não permitida'}); }catch{ return json(res,403,{erro:'origem inválida'}); } }
+    }
     if(p==='/api/dashboard') return json(res,200,dashboard());
     if(p==='/api/settings'&&m==='GET') return json(res,200,getSettings());
     if(p==='/api/settings'&&m==='POST'){ const b=await lerBody(req); const up=db.prepare('INSERT INTO settings(k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v');
-      for(const k of ['nome','perfil_alvo','horas_dia','meta_questoes','tema','dias_semana']) if(b[k]!==undefined) up.run(k,String(b[k]));
+      if(b.nome!==undefined) up.run('nome',String(b.nome).slice(0,60)||'Candidato(a)');
+      if(['desenvolvimento','infraestrutura','ambos'].includes(b.perfil_alvo)) up.run('perfil_alvo',b.perfil_alvo);
+      if(b.horas_dia!==undefined&&Number(b.horas_dia)>0) up.run('horas_dia',String(Math.max(1,Math.min(12,Number(b.horas_dia)))));
+      if(b.meta_questoes!==undefined&&Number(b.meta_questoes)>0) up.run('meta_questoes',String(Math.max(1,Math.min(500,parseInt(b.meta_questoes)))));
+      if(['escuro','claro'].includes(b.tema)) up.run('tema',b.tema);
+      if(b.dias_semana!==undefined){const ds=[...new Set(String(b.dias_semana).split(',').map(x=>parseInt(x)).filter(d=>d>=0&&d<=6))]; if(ds.length) up.run('dias_semana',ds.join(','));}
       return json(res,200,getSettings()); }
     if(p==='/api/edital'){ const s=getSettings(); const perfis=perfisDoAlvo(s.perfil_alvo); const ph=perfis.map(()=>'?').join(',');
       const discs=db.prepare(`SELECT * FROM disciplinas WHERE perfil IN (${ph}) ORDER BY ordem`).all(...perfis);
@@ -123,9 +162,9 @@ async function api(req,res,url){
       disciplinas:db.prepare('SELECT DISTINCT disciplina FROM questoes ORDER BY disciplina').all().map(r=>r.disciplina),
       assuntos:db.prepare('SELECT DISTINCT disciplina,assunto FROM questoes ORDER BY disciplina,assunto').all(),
       total:db.prepare('SELECT COUNT(*) c FROM questoes').get().c });
-    if(p==='/api/questoes'){ const modo=q.get('modo')||'aleatorias', limite=Math.min(Number(q.get('limite')||10),100);
+    if(p==='/api/questoes'){ const modo=q.get('modo')||'aleatorias', limite=Math.max(1,Math.min(parseInt(q.get('limite'))||10,100));
       let rows;
-      if(modo==='erradas') rows=db.prepare(`SELECT q.* FROM questoes q WHERE q.id IN (SELECT questao_id FROM respostas WHERE acertou=0) AND q.id NOT IN (SELECT questao_id FROM respostas WHERE acertou=1 AND criado_em>(SELECT MAX(criado_em) FROM respostas r2 WHERE r2.questao_id=questoes.id AND r2.acertou=0)) ORDER BY RANDOM() LIMIT ?`).all(limite);
+      if(modo==='erradas') rows=db.prepare(`SELECT q.* FROM questoes q WHERE EXISTS (SELECT 1 FROM respostas r WHERE r.questao_id=q.id AND r.acertou=0 AND r.id=(SELECT MAX(id) FROM respostas WHERE questao_id=q.id)) ORDER BY RANDOM() LIMIT ?`).all(limite);
       else { let sql='SELECT * FROM questoes WHERE 1=1',args=[];
         if(modo==='disciplina'&&q.get('disciplina')){sql+=' AND disciplina=?';args.push(q.get('disciplina'));}
         if(modo==='assunto'&&q.get('assunto')){sql+=' AND assunto=?';args.push(q.get('assunto'));}
@@ -135,18 +174,20 @@ async function api(req,res,url){
     if(p==='/api/respostas'&&m==='POST'){ const b=await lerBody(req);
       const quest=db.prepare('SELECT * FROM questoes WHERE id=?').get(b.questao_id);
       if(!quest) return json(res,404,{erro:'questão não encontrada'});
+      if(!Number.isInteger(Number(b.escolha))||Number(b.escolha)<0||Number(b.escolha)>4) return json(res,400,{erro:'alternativa inválida'});
       const acertou=Number(b.escolha)===quest.correta?1:0;
       db.prepare('INSERT INTO respostas(questao_id,escolha,acertou,modo) VALUES (?,?,?,?)').run(quest.id,Number(b.escolha),acertou,b.modo||'treino');
       addXP('questao',acertou?10:3);
       return json(res,200,{acertou:!!acertou,correta:quest.correta,explicacao:quest.explicacao,distratores:quest.distratores,origem:quest.origem}); }
     if(p==='/api/historico') return json(res,200,db.prepare(`SELECT r.*,q.disciplina,q.assunto,q.enunciado FROM respostas r JOIN questoes q ON q.id=r.questao_id ORDER BY r.id DESC LIMIT 100`).all());
     if(p==='/api/simulado/novo'&&m==='POST'){ const b=await lerBody(req); const perfil=b.perfil||getSettings().perfil_alvo;
-      const total=Math.min(Number(b.total||60),200);
+      const total=Math.max(1,Math.min(parseInt(b.total)||60,200));
       let rows;
       if(perfil==='ambos') rows=db.prepare('SELECT * FROM questoes ORDER BY RANDOM() LIMIT ?').all(total);
       else rows=db.prepare("SELECT * FROM questoes WHERE perfil IN ('geral',?) ORDER BY RANDOM() LIMIT ?").all(perfil,total);
       return json(res,200,{perfil,questoes:rows.map(semGabarito)}); }
     if(p==='/api/simulado/finalizar'&&m==='POST'){ const b=await lerBody(req); const respostas=b.respostas||{};
+      if(!Object.keys(respostas).length) return json(res,400,{erro:'simulado sem respostas'});
       let acertos=0; const porDisc={};
       for(const [qid,escolha] of Object.entries(respostas)){ const quest=db.prepare('SELECT * FROM questoes WHERE id=?').get(qid); if(!quest) continue;
         const ok=Number(escolha)===quest.correta?1:0; acertos+=ok;
@@ -162,7 +203,7 @@ async function api(req,res,url){
         return quest?{id:quest.id,disciplina:quest.disciplina,assunto:quest.assunto,enunciado:quest.enunciado,alternativas:JSON.parse(quest.alternativas),correta:quest.correta,escolha:Number(escolha),explicacao:quest.explicacao}:null;}).filter(Boolean);
       return json(res,200,{id:r.lastInsertRowid,total,acertos,pct:total?Math.round(100*acertos/total):0,porDisciplina:porDisc,anteriores,gabarito}); }
     if(p==='/api/simulados') return json(res,200,db.prepare('SELECT * FROM simulados ORDER BY id DESC LIMIT 20').all());
-    if(p==='/api/flashcards'){ const fila=q.get('fila')==='hoje';
+    if(p==='/api/flashcards'&&m==='GET'){ const fila=q.get('fila')==='hoje';
       return json(res,200,db.prepare(`SELECT * FROM flashcards ${fila?"WHERE proxima_revisao<=date('now','localtime')":''} ORDER BY proxima_revisao,erros DESC LIMIT 200`).all()); }
     if(p==='/api/flashcards'&&m==='POST'){ const b=await lerBody(req);
       if(!b.frente||!b.verso) return json(res,400,{erro:'frente e verso são obrigatórios'});
@@ -170,7 +211,7 @@ async function api(req,res,url){
       return json(res,200,{id:r.lastInsertRowid}); }
     if(p==='/api/flashcards/importar'&&m==='POST'){ const b=await lerBody(req); let n=0;
       const ins=db.prepare('INSERT INTO flashcards(disciplina,assunto,frente,verso) VALUES (?,?,?,?)');
-      for(const linha of String(b.texto||'').split('\n')){ const [f,v]=linha.split(';').map(s=>(s||'').trim()); if(f&&v){ins.run(b.disciplina||'',b.assunto||'',f,v);n++;} }
+      for(const linha of String(b.texto||'').split('\n')){ const partes=linha.split(';'); const f=(partes[0]||'').trim(), v=partes.slice(1).join(';').trim(); if(f&&v){ins.run(b.disciplina||'',b.assunto||'',f,v);n++;} }
       return json(res,200,{importados:n}); }
     if((mm=p.match(/^\/api\/flashcards\/(\d+)\/revisar$/))&&m==='POST'){ const b=await lerBody(req);
       const card=db.prepare('SELECT * FROM flashcards WHERE id=?').get(mm[1]); if(!card) return json(res,404,{erro:'card não encontrado'});
@@ -183,17 +224,22 @@ async function api(req,res,url){
       return json(res,200,{...r,proxima_revisao:prox.toLocaleDateString('en-CA')}); }
     if(p==='/api/cronograma') return json(res,200,db.prepare('SELECT c.*,a.nome AS assunto_nome FROM cronograma c LEFT JOIN assuntos a ON a.id=c.assunto_id ORDER BY c.data,c.id').all());
     if(p==='/api/cronograma/gerar'&&m==='POST'){ const b=await lerBody(req); const s=getSettings();
-      const horas=Number(b.horas_dia||s.horas_dia||2), dias=(b.dias_semana||s.dias_semana||'1,2,3,4,5').toString().split(',').map(Number);
+      const horas=Math.max(1,Math.min(12,Number(b.horas_dia||s.horas_dia||2)||2));
+      const dias=[...new Set((b.dias_semana??s.dias_semana??'1,2,3,4,5').toString().split(',').map(x=>parseInt(x)).filter(d=>d>=0&&d<=6))];
+      if(!dias.length) return json(res,400,{erro:'selecione pelo menos um dia da semana válido'});
       const perfis=perfisDoAlvo(s.perfil_alvo); const ph=perfis.map(()=>'?').join(',');
       const assuntos=db.prepare(`SELECT a.id,a.nome,a.estudado,d.nome disciplina,d.peso FROM assuntos a JOIN disciplinas d ON d.id=a.disciplina_id WHERE d.perfil IN (${ph}) ORDER BY d.peso DESC,d.ordem,a.ordem`).all(...perfis);
-      const tarefas=gerarPlano({assuntos,horasDia:horas,diasSemana:dias});
+      const jaFeitos=new Set(db.prepare("SELECT DISTINCT assunto_id FROM cronograma WHERE feito=1 AND assunto_id IS NOT NULL").all().map(r=>r.assunto_id));
+      const tarefas=gerarPlano({assuntos:assuntos.filter(a=>!jaFeitos.has(a.id)),horasDia:horas,diasSemana:dias});
       db.prepare('DELETE FROM cronograma WHERE feito=0').run();
+      db.prepare("DELETE FROM cronograma WHERE feito=1 AND data<date('now','localtime')").run();
       const ins=db.prepare('INSERT INTO cronograma(data,tipo,titulo,disciplina,assunto_id) VALUES (?,?,?,?,?)');
       tarefas.forEach(t=>ins.run(t.data,t.tipo,t.titulo,t.disciplina,t.assunto_id));
       return json(res,200,{tarefas:tarefas.length}); }
     if((mm=p.match(/^\/api\/cronograma\/(\d+)$/))&&m==='POST'){ const b=await lerBody(req);
+      const t=db.prepare('SELECT * FROM cronograma WHERE id=?').get(mm[1]); if(!t) return json(res,404,{erro:'tarefa não encontrada'});
       db.prepare('UPDATE cronograma SET feito=? WHERE id=?').run(b.feito?1:0,mm[1]);
-      if(b.feito) addXP('cronograma',5);
+      if(b.feito&&!t.feito) addXP('cronograma',5);
       return json(res,200,{ok:true}); }
     if(p==='/api/estatisticas'){
       const porDisc=db.prepare(`SELECT q.disciplina,COUNT(*) total,SUM(r.acertou) acertos FROM respostas r JOIN questoes q ON q.id=r.questao_id GROUP BY q.disciplina ORDER BY total DESC`).all();
@@ -220,7 +266,7 @@ async function api(req,res,url){
       assuntos:db.prepare('SELECT COUNT(*) c FROM assuntos').get().c,aulas:db.prepare('SELECT COUNT(*) c FROM aulas').get().c,
       questoes:db.prepare('SELECT COUNT(*) c FROM questoes').get().c,flashcards:db.prepare('SELECT COUNT(*) c FROM flashcards').get().c});
     return json(res,404,{erro:'rota não encontrada'});
-  }catch(e){ console.error(e); return json(res,500,{erro:String(e.message||e)}); }
+  }catch(e){ if(e.status) return json(res,e.status,{erro:e.message}); console.error(e); return json(res,500,{erro:String(e.message||e)}); }
 }
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server=http.createServer((req,res)=>{ const url=new URL(req.url,'http://x');
@@ -228,7 +274,8 @@ const server=http.createServer((req,res)=>{ const url=new URL(req.url,'http://x'
   let arquivo=url.pathname==='/'?'index.html':url.pathname.slice(1);
   const caminho=path.join(__dirname,'public',arquivo);
   if(!caminho.startsWith(path.join(__dirname,'public'))||!fs.existsSync(caminho)||fs.statSync(caminho).isDirectory()){
-    res.writeHead(200,{'Content-Type':MIME['.html']}); return res.end(fs.readFileSync(path.join(__dirname,'public','index.html'))); }
-  res.writeHead(200,{'Content-Type':MIME[path.extname(caminho)]||'application/octet-stream'}); res.end(fs.readFileSync(caminho)); });
+    if(path.extname(arquivo)){ res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'}); return res.end('não encontrado'); }
+    res.writeHead(200,{'Content-Type':MIME['.html'],'Cache-Control':'no-cache'}); return res.end(fs.readFileSync(path.join(__dirname,'public','index.html'))); }
+  res.writeHead(200,{'Content-Type':MIME[path.extname(caminho)]||'application/octet-stream','Cache-Control':'no-cache'}); res.end(fs.readFileSync(caminho)); });
 if(require.main===module) server.listen(PORT,()=>console.log(`BNB TI MASTER em http://localhost:${PORT} (banco: ${DB_PATH})`));
 module.exports={server,db};

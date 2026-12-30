@@ -48,3 +48,21 @@ test('cronograma via API e edital',async()=>{
 test('backup exporta progresso em JSON',async()=>{
   const r=await fetch(base+'/api/backup'); assert.equal(r.status,200);
   const dump=await r.json(); assert.ok(dump.settings); assert.ok(Array.isArray(dump.respostas)); });
+test('regressões da auditoria 30/12: erradas, flashcard manual, simulado vazio, dias inválidos, CSRF',async()=>{
+  const erradas=await get('/api/questoes?modo=erradas&limite=5'); assert.ok(Array.isArray(erradas));
+  const antes=(await get('/api/flashcards')).length;
+  const criado=await post('/api/flashcards',{frente:'Frente teste auditoria?',verso:'Verso; com ponto e vírgula'});
+  assert.ok(criado.id); assert.equal((await get('/api/flashcards')).length,antes+1);
+  const vazio=await fetch(base+'/api/simulado/finalizar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({respostas:{}})});
+  assert.equal(vazio.status,400);
+  await post('/api/cronograma/gerar',{horas_dia:2,dias_semana:'1,2,3,4,5'});
+  const qtd=(await get('/api/cronograma')).length; assert.ok(qtd>0);
+  const invalido=await fetch(base+'/api/cronograma/gerar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dias_semana:'9'})});
+  assert.equal(invalido.status,400); assert.equal((await get('/api/cronograma')).length,qtd);
+  const csrf=await fetch(base+'/api/reset',{method:'POST',headers:{'Content-Type':'text/plain'},body:'x'});
+  assert.equal(csrf.status,415);
+  const imp=await post('/api/flashcards/importar',{texto:'Frente importada;parte1;parte2'});
+  assert.equal(imp.importados,1);
+  const cards=await get('/api/flashcards');
+  assert.equal(cards.find(c=>c.frente==='Frente importada').verso,'parte1;parte2');
+});

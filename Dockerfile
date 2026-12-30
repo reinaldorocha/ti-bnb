@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-ENV NODE_ENV=production PORT=3000 DB_PATH=/app/data/bnb.db
+ENV TZ=America/Fortaleza NODE_ENV=production PORT=3000 DB_PATH=/app/data/bnb.db
 COPY server.js package.json ./
 COPY lib ./lib
 COPY public ./public
