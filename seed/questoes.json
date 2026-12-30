@@ -1,0 +1,1430 @@
+[
+ {
+  "alternativas": [
+   "causa",
+   "concessão",
+   "finalidade",
+   "condição",
+   "consequência"
+  ],
+  "assunto": "Interpretação e relações lógicas",
+  "correta": 1,
+  "dificuldade": "facil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Não há causa, finalidade, condição hipotética nem consequência; há oposição superada.",
+  "enunciado": "Em 'Embora o relatório estivesse incompleto, a diretoria decidiu aprovar o orçamento', a oração iniciada por 'embora' expressa relação de:",
+  "explicacao": "Embora introduz fato que poderia impedir a decisão, mas não impede: concessão.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "Entreguei o ofício a ela ontem.",
+   "Chegaremos à partir das nove horas.",
+   "Refiro-me à proposta apresentada ontem.",
+   "O curso começa à 1º de março.",
+   "Fui à pé até a agência."
+  ],
+  "assunto": "Crase",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Antes de pronome pessoal ela, de partir, de numeral masculino e de pé não ocorre crase.",
+  "enunciado": "Assinale a frase em que o uso da crase está correto.",
+  "explicacao": "Referir-se a + a proposta = à proposta, com preposição e artigo definidos.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "Faz dois anos que o sistema foi implantado.",
+   "Fazem dois anos que o sistema foi implantado.",
+   "Houveram muitos inscritos no concurso.",
+   "Existia muitos candidatos na sala.",
+   "Aluga-se salas comerciais."
+  ],
+  "assunto": "Concordância verbal",
+  "correta": 0,
+  "dificuldade": "facil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Haver existencial é impessoal, existir concorda com o sujeito e alugam-se concorda com salas.",
+  "enunciado": "Assinale a frase correta quanto à concordância verbal.",
+  "explicacao": "Fazer indicando tempo decorrido é impessoal e fica na terceira pessoa do singular.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "Assistimos o filme ontem.",
+   "Assistimos no filme ontem.",
+   "Assistimos pelo filme ontem.",
+   "Assistimos ao filme ontem.",
+   "Assistimos com o filme ontem."
+  ],
+  "assunto": "Regência verbal",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "As demais preposições ou a ausência dela não atendem à regência nesse sentido.",
+  "enunciado": "No sentido de presenciar, o verbo assistir exige a preposição 'a'. Está correta a frase:",
+  "explicacao": "Assistir a algo, no sentido de presenciar, é transitivo indireto.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "Brasília capital do país, sediará o evento.",
+   "Brasília, capital do país sediará o evento.",
+   "Brasília capital, do país, sediará o evento.",
+   "Brasília, capital do país, sediará, o evento.",
+   "Brasília, capital do país, sediará o evento."
+  ],
+  "assunto": "Pontuação",
+  "correta": 4,
+  "dificuldade": "facil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "As outras omitem uma vírgula do aposto ou separam indevidamente verbo e objeto.",
+  "enunciado": "Assinale a frase pontuada corretamente.",
+  "explicacao": "O aposto explicativo capital do país deve ficar entre vírgulas.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "O livro cujo o autor é cearense foi premiado.",
+   "O livro cujo autor é cearense foi premiado.",
+   "O livro cujo autor dele é cearense foi premiado.",
+   "O livro que cujo autor é cearense foi premiado.",
+   "O livro cujo é cearense o autor foi premiado."
+  ],
+  "assunto": "Pronomes relativos",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Cujo não admite artigo, dele redundante nem combinação com que nessa construção.",
+  "enunciado": "Assinale o uso correto do pronome relativo 'cujo'.",
+  "explicacao": "Cujo indica posse e é seguido diretamente do substantivo possuído, sem artigo.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "excessão",
+   "análize",
+   "exceção",
+   "paralizar",
+   "enchergar"
+  ],
+  "assunto": "Ortografia",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "O correto é análise, paralisar e enxergar; excessão não existe com esse sentido.",
+  "enunciado": "Assinale a palavra grafada corretamente.",
+  "explicacao": "Exceção grafa-se com c e ç.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "indeterminado",
+   "técnicos em informática",
+   "oculto de terceira pessoa",
+   "simples, representado por se",
+   "inexistente, por verbo impessoal"
+  ],
+  "assunto": "Sintaxe e sujeito",
+  "correta": 0,
+  "dificuldade": "dificil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Técnicos é objeto indireto; não há sujeito oculto nem verbo impessoal.",
+  "enunciado": "Em 'Precisa-se de técnicos em informática', o sujeito é:",
+  "explicacao": "Verbo transitivo indireto com se forma índice de indeterminação do sujeito.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "sinonímia",
+   "antonímia",
+   "hiperonímia",
+   "polissemia",
+   "paronímia"
+  ],
+  "assunto": "Semântica",
+  "correta": 3,
+  "dificuldade": "facil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Não são palavras diferentes sinônimas, antônimas ou parônimas, nem relação gênero-espécie.",
+  "enunciado": "A palavra 'banco' em 'sentou-se no banco da praça' e em 'abriu conta no banco' ilustra:",
+  "explicacao": "Uma mesma palavra apresenta sentidos distintos conforme o contexto: polissemia.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "oposição",
+   "explicação causal",
+   "adição",
+   "alternância",
+   "conclusão"
+  ],
+  "assunto": "Coesão textual",
+  "correta": 4,
+  "dificuldade": "facil",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "Oposição seria mas; causa, porque; adição, além disso; alternância, ou.",
+  "enunciado": "O conectivo 'portanto' introduz, em regra, ideia de:",
+  "explicacao": "Portanto é conectivo conclusivo.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "A diretoria aprovou o relatório.",
+   "O relatório foi aprovado pela diretoria.",
+   "Aprovou-se o relatório.",
+   "O relatório aprova-se facilmente.",
+   "A diretoria aprovava relatórios."
+  ],
+  "assunto": "Voz verbal",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "As demais estão na voz ativa ou passiva sintética.",
+  "enunciado": "A frase na voz passiva analítica é:",
+  "explicacao": "Ser + particípio com agente da passiva caracteriza a passiva analítica.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "idéia",
+   "vôo",
+   "heroico",
+   "jibóia",
+   "assembléia"
+  ],
+  "assunto": "Acentuação",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Língua Portuguesa",
+  "distratores": "O correto atual é ideia, voo, jiboia e assembleia.",
+  "enunciado": "Segundo o Acordo Ortográfico vigente, está grafada corretamente a palavra:",
+  "explicacao": "Ditongos abertos ei e oi em paroxítonas não são mais acentuados: heroico.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "Nenhum analista é concursado.",
+   "Todos os analistas não são concursados.",
+   "Algum analista não é concursado.",
+   "Algum analista é concursado.",
+   "Nenhum concursado é analista."
+  ],
+  "assunto": "Negação de proposições quantificadas",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Nenhum e todos não são mais fortes que a negação; algum é não nega o universal.",
+  "enunciado": "A negação de 'Todos os analistas são concursados' é:",
+  "explicacao": "Negar todo é afirmar a existência de pelo menos um que não satisfaz a propriedade.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "Estudo e não passo.",
+   "Não estudo e não passo.",
+   "Se não estudo, então não passo.",
+   "Estudo ou não passo.",
+   "Não estudo ou passo."
+  ],
+  "assunto": "Negação da condicional",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "As demais são equivalentes, inversas ou negações parciais incorretas.",
+  "enunciado": "A negação de 'Se estudo, então passo' é:",
+  "explicacao": "A condicional só é falsa com antecedente verdadeiro e consequente falso.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "36",
+   "38",
+   "40",
+   "44",
+   "42"
+  ],
+  "assunto": "Sequências numéricas",
+  "correta": 4,
+  "dificuldade": "facil",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Os demais não seguem o aumento de 2 nas diferenças.",
+  "enunciado": "Na sequência 2, 6, 12, 20, 30, o próximo termo é:",
+  "explicacao": "As diferenças são 4, 6, 8, 10; a próxima é 12, logo 30+12=42.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "retorno ao valor inicial",
+   "redução de 4%",
+   "aumento de 4%",
+   "redução de 2%",
+   "aumento de 2%"
+  ],
+  "assunto": "Porcentagem",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Percentuais sucessivos incidem sobre bases diferentes e não se anulam.",
+  "enunciado": "Um preço sofre aumento de 20% e, depois, desconto de 20% sobre o novo preço. Em relação ao preço inicial, houve:",
+  "explicacao": "100 x 1,20 x 0,80 = 96, redução de 4%.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "0",
+   "10",
+   "15",
+   "5",
+   "20"
+  ],
+  "assunto": "Conjuntos",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Somar sem subtrair a interseção ou ignorar o total produz os demais valores.",
+  "enunciado": "Em um grupo de 50 pessoas, 30 usam Java, 25 usam Python e 10 usam ambas. Quantas não usam nenhuma das duas?",
+  "explicacao": "Usam ao menos uma: 30+25-10=45; nenhuma: 50-45=5.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "1/6",
+   "1/3",
+   "1/2",
+   "2/3",
+   "5/6"
+  ],
+  "assunto": "Probabilidade",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "As demais frações não correspondem a 3 casos favoráveis em 6.",
+  "enunciado": "Ao lançar um dado honesto de seis faces, a probabilidade de sair número par é:",
+  "explicacao": "Há 3 resultados pares entre 6 possíveis: 3/6=1/2.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "não choveu",
+   "choveu",
+   "a rua secou",
+   "choverá",
+   "nada se pode concluir"
+  ],
+  "assunto": "Inferência lógica",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Afirmar a chuva seria falácia; a contrapositiva permite concluir.",
+  "enunciado": "Sabendo que 'se chove, a rua fica molhada' e que 'a rua não ficou molhada', conclui-se que:",
+  "explicacao": "Pela contrapositiva, se a rua não molhou, não choveu (modus tollens).",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "R$ 20,00",
+   "R$ 40,00",
+   "R$ 61,21",
+   "R$ 200,00",
+   "R$ 60,00"
+  ],
+  "assunto": "Juros simples",
+  "correta": 4,
+  "dificuldade": "facil",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "61,21 seria juros compostos; os demais erram taxa ou período.",
+  "enunciado": "Um capital de R$ 1.000,00 aplicado a juros simples de 2% ao mês por 3 meses rende juros de:",
+  "explicacao": "J = 1000 x 0,02 x 3 = 60 reais.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "120",
+   "20",
+   "18",
+   "60",
+   "216"
+  ],
+  "assunto": "Análise combinatória",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "120 e 60 consideram ordem; 18 e 216 usam operações inadequadas.",
+  "enunciado": "De quantas maneiras pode-se formar uma comissão de 3 pessoas escolhidas entre 6, sem distinção de cargos?",
+  "explicacao": "Combinação C(6,3)=6!/(3!3!)=20.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "8",
+   "8,5",
+   "10",
+   "9",
+   "9,5"
+  ],
+  "assunto": "Média aritmética",
+  "correta": 3,
+  "dificuldade": "facil",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Os demais não resultam de 36/4.",
+  "enunciado": "A média aritmética de 6, 8, 10 e 12 é:",
+  "explicacao": "Soma 36 dividida por 4 resulta 9.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "12 horas",
+   "6 horas",
+   "3 horas",
+   "4 horas",
+   "2 horas"
+  ],
+  "assunto": "Regra de três",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "12 horas trataria como proporção direta; os demais erram o cálculo.",
+  "enunciado": "Se 4 máquinas iguais produzem um lote em 6 horas, 8 dessas máquinas, no mesmo ritmo, produzem o lote em:",
+  "explicacao": "Grandezas inversamente proporcionais: dobrar máquinas reduz o tempo à metade, 3 horas.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "se q, então p",
+   "se não p, então não q",
+   "p e não q",
+   "p ou não q",
+   "se não q, então não p"
+  ],
+  "assunto": "Equivalências lógicas",
+  "correta": 4,
+  "dificuldade": "dificil",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "distratores": "Recíproca e inversa não equivalem; p e não q é a negação.",
+  "enunciado": "A proposição 'se p, então q' é logicamente equivalente a:",
+  "explicacao": "A contrapositiva não q implica não p é equivalente à condicional original.",
+  "perfil": "geral"
+ },
+ {
+  "alternativas": [
+   "public, com acesso direto",
+   "private, com acesso controlado por métodos",
+   "static e public",
+   "final e public",
+   "protected em todos os casos"
+  ],
+  "assunto": "Java e orientação a objetos: encapsulamento",
+  "correta": 1,
+  "dificuldade": "facil",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "distratores": "Acesso público direto expõe o estado; static/final não garantem encapsulamento.",
+  "enunciado": "Em Java, o encapsulamento é favorecido quando os atributos de uma classe são declarados como:",
+  "explicacao": "Atributos privados protegem o estado interno e métodos controlam o acesso.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "sobrecarga",
+   "ocultação de variável",
+   "herança múltipla",
+   "sobrescrita, base do polimorfismo dinâmico",
+   "encapsulamento"
+  ],
+  "assunto": "Java e orientação a objetos: polimorfismo",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "distratores": "Sobrecarga muda parâmetros; Java não tem herança múltipla de classes.",
+  "enunciado": "Em Java, quando uma subclasse redefine um método de instância da superclasse com a mesma assinatura, ocorre:",
+  "explicacao": "Sobrescrita permite despacho dinâmico conforme o objeto real em tempo de execução.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "implementar várias interfaces, mas estender apenas uma classe",
+   "estender várias classes e implementar uma interface",
+   "estender várias classes abstratas",
+   "implementar apenas uma interface",
+   "herdar de interfaces com a palavra extends na declaração da classe"
+  ],
+  "assunto": "Java e orientação a objetos: interfaces",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "distratores": "Não há herança múltipla de classes; interfaces são implementadas com implements.",
+  "enunciado": "Sobre classes e interfaces em Java, é correto afirmar que uma classe pode:",
+  "explicacao": "Java permite herança simples de classe e implementação de múltiplas interfaces.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "tenham sempre hashCodes diferentes",
+   "sejam a mesma referência",
+   "tenham o mesmo hashCode",
+   "tenham hashCode zero",
+   "não possam ser usados em HashMap"
+  ],
+  "assunto": "Java: equals e hashCode",
+  "correta": 2,
+  "dificuldade": "dificil",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "distratores": "Referências podem diferir e hashCode não precisa ser zero; a igualdade é justamente para coleções hash.",
+  "enunciado": "Se dois objetos são iguais segundo equals, o contrato de hashCode exige que eles:",
+  "explicacao": "Objetos iguais por equals devem produzir o mesmo hashCode.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "não verificada, subclasse de RuntimeException",
+   "de compilação sintática",
+   "que não pode ser capturada",
+   "lançada apenas pela JVM",
+   "verificada (checked), exigindo tratamento ou declaração"
+  ],
+  "assunto": "Java: exceções",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "distratores": "Não é RuntimeException e pode ser capturada normalmente.",
+  "enunciado": "Em Java, IOException é exemplo de exceção:",
+  "explicacao": "IOException é checked: deve ser capturada ou declarada com throws.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "aumentar a velocidade de rede",
+   "verificação de tipos em tempo de compilação",
+   "eliminar a necessidade de classes",
+   "permitir herança múltipla",
+   "tornar a lista imutável"
+  ],
+  "assunto": "Java: generics",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "distratores": "Generics não tornam a coleção imutável nem alteram rede ou herança.",
+  "enunciado": "O uso de List<String> em Java tem como principal benefício:",
+  "explicacao": "Generics detectam tipos incompatíveis na compilação e evitam casts.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "fila",
+   "árvore binária",
+   "pilha",
+   "lista circular",
+   "tabela hash"
+  ],
+  "assunto": "Estruturas de dados: pilha",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Lógica de Programação",
+  "distratores": "Fila é FIFO; as demais não se definem por LIFO.",
+  "enunciado": "A estrutura de dados em que o último elemento inserido é o primeiro a ser removido (LIFO) é a:",
+  "explicacao": "Pilha segue a disciplina last in, first out.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "fila",
+   "pilha",
+   "heap de máximo",
+   "árvore AVL",
+   "lista de adjacência apenas"
+  ],
+  "assunto": "Algoritmos: busca em largura",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Lógica de Programação",
+  "distratores": "Pilha caracteriza DFS; heap é típico de Dijkstra com prioridade.",
+  "enunciado": "Na busca em largura (BFS) em um grafo, a estrutura tipicamente utilizada é:",
+  "explicacao": "A BFS visita por níveis usando uma fila FIFO.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "O(n)",
+   "O(n log n)",
+   "O(n²)",
+   "O(log n)",
+   "O(1) sempre"
+  ],
+  "assunto": "Algoritmos: busca binária",
+  "correta": 3,
+  "dificuldade": "facil",
+  "disciplina": "Lógica de Programação",
+  "distratores": "O(1) só no melhor caso; as demais superestimam o custo.",
+  "enunciado": "A busca binária em um vetor ordenado de n elementos tem complexidade de tempo, no pior caso, de:",
+  "explicacao": "Cada passo descarta metade do intervalo, gerando O(log n).",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "descartando a nova chave",
+   "aumentando sempre o tamanho para o dobro",
+   "ordenando todas as chaves",
+   "usando apenas uma posição da tabela",
+   "mantendo uma lista de elementos em cada posição"
+  ],
+  "assunto": "Estruturas de dados: tabela hash",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Lógica de Programação",
+  "distratores": "Não se descarta chave nem se ordena tudo; redimensionar é outra operação.",
+  "enunciado": "Em uma tabela hash, o encadeamento separado (separate chaining) trata colisões:",
+  "explicacao": "Cada balde guarda uma coleção dos elementos que colidiram naquela posição.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "O(n log n)",
+   "O(n²)",
+   "O(n)",
+   "O(log n)",
+   "O(1)"
+  ],
+  "assunto": "Algoritmos: ordenação",
+  "correta": 1,
+  "dificuldade": "dificil",
+  "disciplina": "Lógica de Programação",
+  "distratores": "O(n log n) é o caso médio/esperado, não o pior caso.",
+  "enunciado": "A complexidade de tempo do quicksort no pior caso é:",
+  "explicacao": "Com pivôs extremos repetidos, as partições ficam desbalanceadas e o custo é quadrático.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "uma classe do banco de dados",
+   "um método interno do sistema",
+   "um papel externo que interage com o sistema",
+   "um servidor de aplicação",
+   "um atributo de uma classe"
+  ],
+  "assunto": "Engenharia de software: UML",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Engenharia de Software",
+  "distratores": "Ator não é componente interno, classe de dados nem atributo.",
+  "enunciado": "No diagrama de casos de uso da UML, um ator representa:",
+  "explicacao": "Ator é papel externo (pessoa ou outro sistema) que interage com o sistema.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "Sprint Backlog",
+   "Product Goal",
+   "Incremento já entregue",
+   "Definition of Done",
+   "Burndown Chart"
+  ],
+  "assunto": "Engenharia de software: Scrum",
+  "correta": 0,
+  "dificuldade": "facil",
+  "disciplina": "Engenharia de Software",
+  "distratores": "Product Goal é objetivo de longo prazo; Definition of Done é critério de qualidade.",
+  "enunciado": "No Scrum, o conjunto de itens selecionados do Product Backlog para serem trabalhados em uma Sprint compõe o:",
+  "explicacao": "O Sprint Backlog reúne os itens selecionados e o plano para entregá-los.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "funcional",
+   "de negócio apenas",
+   "de interface gráfica",
+   "não funcional de desempenho",
+   "caso de uso"
+  ],
+  "assunto": "Engenharia de software: requisitos",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Engenharia de Software",
+  "distratores": "Funcional descreve o que o sistema faz, não quão bem ou rápido.",
+  "enunciado": "Um requisito como 'o sistema deve responder em até 2 segundos para 95% das consultas' é classificado como:",
+  "explicacao": "Tempo de resposta é atributo de qualidade: requisito não funcional.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "aumentar o número de tarefas simultâneas",
+   "eliminar a necessidade de prioridades",
+   "impedir entregas frequentes",
+   "substituir o quadro visual",
+   "reduzir filas e revelar gargalos do fluxo"
+  ],
+  "assunto": "Engenharia de software: Kanban",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Engenharia de Software",
+  "distratores": "O objetivo é o oposto de aumentar tarefas simultâneas e não elimina prioridades.",
+  "enunciado": "No método Kanban, limitar o trabalho em progresso (WIP) serve principalmente para:",
+  "explicacao": "Limites de WIP reduzem multitarefa e expõem gargalos.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "refatorar, codificar, documentar",
+   "escrever teste que falha, implementar o mínimo para passar, refatorar",
+   "codificar tudo, testar no fim, implantar",
+   "testar manualmente, automatizar, apagar testes",
+   "projetar o banco, codificar, testar"
+  ],
+  "assunto": "Engenharia de software: TDD",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Engenharia de Software",
+  "distratores": "TDD não deixa testes para o fim nem começa pela refatoração.",
+  "enunciado": "O ciclo clássico do desenvolvimento orientado a testes (TDD) é:",
+  "explicacao": "Red, green, refactor: teste falhando, código mínimo, refatoração.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "pode repetir valores",
+   "aceita valores nulos",
+   "identifica unicamente cada linha e não aceita nulo",
+   "deve ser sempre textual",
+   "só pode ter uma coluna em qualquer caso"
+  ],
+  "assunto": "Banco de dados: chaves",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Bancos de Dados",
+  "distratores": "Repetição e nulo violam a definição; tipo e composição são livres.",
+  "enunciado": "Sobre a chave primária de uma tabela relacional, é correto afirmar que ela:",
+  "explicacao": "Chave primária é única e não nula; pode ser composta.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "apenas linhas com correspondência nas duas tabelas",
+   "todas as linhas da tabela da esquerda",
+   "todas as linhas de ambas, com nulos",
+   "o produto cartesiano completo",
+   "apenas linhas sem correspondência"
+  ],
+  "assunto": "Banco de dados: SQL JOIN",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Bancos de Dados",
+  "distratores": "Left join preserva a esquerda; full join preserva ambas; cartesiano é cross join.",
+  "enunciado": "Em SQL, o INNER JOIN entre duas tabelas retorna:",
+  "explicacao": "Inner join mantém só pares que satisfazem a condição de junção.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "dependência transitiva apenas",
+   "atributo multivalorado",
+   "ausência de chave primária",
+   "dependência parcial de atributo não-chave em relação a parte da chave composta",
+   "repetição de linhas idênticas"
+  ],
+  "assunto": "Banco de dados: normalização",
+  "correta": 3,
+  "dificuldade": "dificil",
+  "disciplina": "Bancos de Dados",
+  "distratores": "Dependência transitiva é tratada na 3FN; multivalorado viola a 1FN.",
+  "enunciado": "Uma tabela na primeira forma normal viola a segunda forma normal quando existe:",
+  "explicacao": "A 2FN elimina dependências parciais em relação à chave composta.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "acelerar leituras e também todas as escritas sem custo",
+   "impedir consultas com WHERE",
+   "eliminar a necessidade de chave primária",
+   "garantir normalização",
+   "acelerar leituras, podendo tornar inserções e atualizações mais custosas"
+  ],
+  "assunto": "Banco de dados: índices",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Bancos de Dados",
+  "distratores": "Índice não normaliza nem substitui chave primária e tem custo de manutenção.",
+  "enunciado": "Criar um índice em uma coluna muito consultada tende a:",
+  "explicacao": "Índices agilizam busca, mas precisam ser mantidos a cada escrita.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "consistência",
+   "atomicidade",
+   "isolamento",
+   "durabilidade",
+   "disponibilidade"
+  ],
+  "assunto": "Banco de dados: transações",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Bancos de Dados",
+  "distratores": "Isolamento trata concorrência; durabilidade, persistência após commit; disponibilidade não é ACID.",
+  "enunciado": "A propriedade ACID que garante que uma transação seja executada por completo ou não seja executada é a:",
+  "explicacao": "Atomicidade trata a transação como unidade indivisível: tudo ou nada.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "baseado em sessões no servidor",
+   "exclusivamente em XML",
+   "stateless, sem estado de sessão no servidor entre requisições",
+   "dependente de cookies obrigatórios",
+   "orientado a procedimentos remotos"
+  ],
+  "assunto": "Web e APIs: REST",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "REST não exige XML nem cookies e não é RPC.",
+  "enunciado": "Uma característica central do estilo arquitetural REST é ser:",
+  "explicacao": "Cada requisição REST carrega as informações necessárias; o servidor não guarda estado de sessão.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "201 Created",
+   "200 OK sempre",
+   "204 No Content sempre",
+   "301 Moved Permanently",
+   "404 Not Found"
+  ],
+  "assunto": "Web e APIs: HTTP",
+  "correta": 0,
+  "dificuldade": "facil",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "301 é redirecionamento e 404 é recurso não encontrado.",
+  "enunciado": "Quando uma requisição POST cria com sucesso um novo recurso, o código de status HTTP mais apropriado é:",
+  "explicacao": "201 Created indica criação bem-sucedida de recurso.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "POST é sempre idempotente",
+   "GET altera o estado do servidor",
+   "DELETE nunca é idempotente",
+   "PUT é idempotente, pois repetir a mesma requisição mantém o mesmo estado final",
+   "PATCH é sempre idempotente"
+  ],
+  "assunto": "Web e APIs: idempotência",
+  "correta": 3,
+  "dificuldade": "dificil",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "POST e PATCH não são garantidamente idempotentes; GET é seguro.",
+  "enunciado": "Sobre idempotência dos métodos HTTP, é correto afirmar que:",
+  "explicacao": "PUT substitui o recurso pelo mesmo conteúdo; repetições não mudam o resultado final.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "sigilo do payload",
+   "criptografia de todo o token",
+   "anonimato do usuário",
+   "compressão dos dados",
+   "integridade e autenticidade, sem tornar o payload sigiloso"
+  ],
+  "assunto": "Web e APIs: JWT",
+  "correta": 4,
+  "dificuldade": "dificil",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "Assinatura não cifra nem anonimiza o conteúdo.",
+  "enunciado": "Em um JWT assinado (JWS), a assinatura garante principalmente:",
+  "explicacao": "O payload é apenas codificado em Base64URL; a assinatura detecta adulteração.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "o sistema inteiro em produção",
+   "uma unidade isolada, podendo usar dublês para dependências",
+   "apenas a interface gráfica",
+   "o desempenho sob carga máxima",
+   "a rede entre servidores"
+  ],
+  "assunto": "Testes de software",
+  "correta": 1,
+  "dificuldade": "facil",
+  "disciplina": "Engenharia de Software",
+  "distratores": "Carga e sistema inteiro são testes de desempenho e de sistema.",
+  "enunciado": "Um teste unitário deve, em regra, verificar:",
+  "explicacao": "Teste unitário isola uma pequena unidade e simula dependências quando necessário.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "da estrutura interna do código",
+   "da cobertura de ramos",
+   "das especificações e do comportamento esperado",
+   "dos nomes das variáveis",
+   "do plano de implantação"
+  ],
+  "assunto": "Testes de software: caixa-preta",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Engenharia de Software",
+  "distratores": "Estrutura interna e cobertura de ramos são caixa-branca.",
+  "enunciado": "Nos testes de caixa-preta, os casos de teste são derivados principalmente:",
+  "explicacao": "Caixa-preta avalia entradas e saídas conforme a especificação, sem olhar o código.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "garantir uma única instância de uma classe e um ponto global de acesso",
+   "criar famílias de objetos relacionados",
+   "notificar observadores",
+   "adaptar interfaces incompatíveis",
+   "encapsular um algoritmo intercambiável"
+  ],
+  "assunto": "Padrões de projeto: Singleton",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "Famílias é Abstract Factory; notificação é Observer; adaptação é Adapter; algoritmo é Strategy.",
+  "enunciado": "O padrão Singleton tem como objetivo:",
+  "explicacao": "Singleton restringe a instanciação a um único objeto.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "destrói os observadores",
+   "cria uma cópia de si mesmo",
+   "impede novas inscrições",
+   "notifica os observadores inscritos",
+   "converte sua interface"
+  ],
+  "assunto": "Padrões de projeto: Observer",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "Não há destruição, cópia ou conversão de interface como objetivo.",
+  "enunciado": "No padrão Observer, quando o objeto observado muda de estado, ele:",
+  "explicacao": "Observer estabelece relação um-para-muitos com notificação automática.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "garantir instância única",
+   "percorrer uma coleção sem expor sua estrutura",
+   "adicionar responsabilidades dinamicamente",
+   "representar uma operação como objeto",
+   "delegar a criação de objetos a um método, desacoplando o cliente das classes concretas"
+  ],
+  "assunto": "Padrões de projeto: Factory Method",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Arquitetura de Software",
+  "distratores": "Instância única é Singleton; percorrer é Iterator; responsabilidades é Decorator; operação-objeto é Command.",
+  "enunciado": "O padrão Factory Method é usado para:",
+  "explicacao": "A criação é encapsulada em método fábrica, reduzindo acoplamento.",
+  "perfil": "desenvolvimento"
+ },
+ {
+  "alternativas": [
+   "não orientado a conexão e sem retransmissão",
+   "apenas de camada de enlace",
+   "orientado a conexão, com entrega confiável e ordenada",
+   "exclusivo para redes locais",
+   "sem controle de fluxo"
+  ],
+  "assunto": "Redes: TCP",
+  "correta": 2,
+  "dificuldade": "facil",
+  "disciplina": "Redes de Computadores",
+  "distratores": "Sem conexão e sem retransmissão descreve o UDP.",
+  "enunciado": "O protocolo TCP caracteriza-se por ser:",
+  "explicacao": "TCP estabelece conexão e garante entrega confiável, ordenada e com controle de fluxo.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "baixa latência, tolerando alguma perda de pacotes",
+   "entrega garantida de arquivos grandes",
+   "ordenação estrita de todos os pacotes",
+   "confirmação de cada segmento",
+   "controle de congestionamento obrigatório"
+  ],
+  "assunto": "Redes: UDP",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Redes de Computadores",
+  "distratores": "Garantias de entrega e ordem são do TCP.",
+  "enunciado": "O UDP é frequentemente preferido quando a aplicação prioriza:",
+  "explicacao": "UDP tem pouco overhead e não retransmite, adequado a tempo real.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "256",
+   "255",
+   "128",
+   "254",
+   "252"
+  ],
+  "assunto": "Redes: endereçamento IPv4",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Redes de Computadores",
+  "distratores": "256 inclui rede e broadcast; os demais erram o cálculo.",
+  "enunciado": "Em uma rede IPv4 com máscara /24, o número de endereços utilizáveis para hosts é:",
+  "explicacao": "São 256 endereços menos rede e broadcast: 254 hosts.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "criptografar o tráfego web",
+   "traduzir nomes de domínio em endereços IP",
+   "atribuir endereços IP automaticamente",
+   "rotear pacotes entre redes",
+   "filtrar pacotes por porta"
+  ],
+  "assunto": "Redes: DNS",
+  "correta": 1,
+  "dificuldade": "facil",
+  "disciplina": "Redes de Computadores",
+  "distratores": "DHCP atribui IPs; roteador encaminha; firewall filtra; TLS criptografa.",
+  "enunciado": "A função principal do DNS é:",
+  "explicacao": "DNS resolve nomes em endereços IP.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "80",
+   "21",
+   "25",
+   "53",
+   "443"
+  ],
+  "assunto": "Redes: HTTPS",
+  "correta": 4,
+  "dificuldade": "facil",
+  "disciplina": "Redes de Computadores",
+  "distratores": "80 é HTTP, 21 FTP, 25 SMTP e 53 DNS.",
+  "enunciado": "O HTTPS usa, por padrão, a porta TCP:",
+  "explicacao": "HTTPS sobre TLS usa a porta 443 por padrão.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "enlace",
+   "rede",
+   "transporte",
+   "sessão apenas",
+   "física"
+  ],
+  "assunto": "Redes: modelo OSI",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Redes de Computadores",
+  "distratores": "Rede trata endereçamento IP; enlace e física tratam o meio local.",
+  "enunciado": "No modelo OSI, a camada responsável pela comunicação fim a fim entre processos, usando portas, é a de:",
+  "explicacao": "A camada de transporte (TCP/UDP) multiplexa processos por portas.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "que vários hosts com IPs privados compartilhem um IP público",
+   "criptografar pacotes IP",
+   "resolver nomes de domínio",
+   "substituir o roteamento",
+   "eliminar a necessidade de máscara de rede"
+  ],
+  "assunto": "Redes: NAT",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Redes de Computadores",
+  "distratores": "NAT não criptografa, não resolve nomes e não dispensa máscara.",
+  "enunciado": "O NAT (Network Address Translation) permite, entre outros usos:",
+  "explicacao": "NAT traduz endereços privados para públicos na borda da rede.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "possuem espaços de endereçamento totalmente isolados",
+   "não podem executar em paralelo",
+   "exigem sempre troca de contexto mais cara",
+   "compartilham o espaço de endereçamento do processo",
+   "são gerenciadas apenas pelo usuário"
+  ],
+  "assunto": "Sistemas operacionais: processos e threads",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "Sistemas Operacionais",
+  "distratores": "Isolamento de memória caracteriza processos; threads podem rodar em paralelo.",
+  "enunciado": "Threads de um mesmo processo, em comparação com processos distintos:",
+  "explicacao": "Threads compartilham memória e recursos do processo ao qual pertencem.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "rwxrwxrwx",
+   "rwxr-xr-x",
+   "rw-r--r--",
+   "rwx------",
+   "r--r--r--"
+  ],
+  "assunto": "Linux: permissões",
+  "correta": 1,
+  "dificuldade": "facil",
+  "disciplina": "Sistemas Operacionais",
+  "distratores": "777 seria rwxrwxrwx e 644 seria rw-r--r--.",
+  "enunciado": "No Linux, a permissão octal 755 em um arquivo corresponde a:",
+  "explicacao": "7=rwx para o dono; 5=r-x para grupo e outros.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "tempo ilimitado até terminar",
+   "prioridade fixa permanente",
+   "ordem de chegada até o fim sempre",
+   "menor tempo restante estimado",
+   "uma fatia de tempo (quantum), em rodízio"
+  ],
+  "assunto": "Sistemas operacionais: escalonamento",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Sistemas Operacionais",
+  "distratores": "Executar até o fim é FCFS não preemptivo; menor restante é outra política.",
+  "enunciado": "No escalonamento round-robin, cada processo pronto recebe a CPU por:",
+  "explicacao": "Round-robin alterna processos a cada quantum.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "segmentos de tamanho variável apenas",
+   "registradores",
+   "páginas de tamanho fixo mapeadas em quadros da memória física",
+   "arquivos de troca obrigatórios",
+   "blocos de disco somente"
+  ],
+  "assunto": "Sistemas operacionais: memória virtual",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Sistemas Operacionais",
+  "distratores": "Segmentação usa tamanhos variáveis; registradores não são paginação.",
+  "enunciado": "A paginação, como técnica de memória virtual, divide a memória em:",
+  "explicacao": "Páginas de tamanho fixo são mapeadas para quadros físicos via tabela de páginas.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "espera circular entre processos por recursos",
+   "existência de memória virtual",
+   "uso de threads",
+   "preempção forçada de todos os recursos",
+   "escalonamento round-robin"
+  ],
+  "assunto": "Sistemas operacionais: deadlock",
+  "correta": 0,
+  "dificuldade": "dificil",
+  "disciplina": "Sistemas Operacionais",
+  "distratores": "Memória virtual, threads e round-robin não são condições de deadlock.",
+  "enunciado": "Uma condição necessária para ocorrência de deadlock é:",
+  "explicacao": "Deadlock exige exclusão mútua, posse e espera, não preempção e espera circular.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "grep seja executado antes de ls sempre",
+   "a saída de ls seja gravada no arquivo grep",
+   "ls receba a saída de grep",
+   "a saída padrão de ls seja a entrada padrão de grep",
+   "os dois comandos sejam fundidos em um binário"
+  ],
+  "assunto": "Linux: pipes",
+  "correta": 3,
+  "dificuldade": "facil",
+  "disciplina": "Sistemas Operacionais",
+  "distratores": "Não há gravação em arquivo nem inversão do fluxo.",
+  "enunciado": "No shell do Linux, o comando ls | grep txt faz com que:",
+  "explicacao": "O pipe conecta a saída padrão do primeiro comando à entrada do segundo.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "criptografia reversível com chave no código",
+   "função de hash lenta com salt único por senha, como bcrypt",
+   "MD5 sem salt",
+   "Base64",
+   "texto puro em tabela restrita"
+  ],
+  "assunto": "Segurança: armazenamento de senhas",
+  "correta": 1,
+  "dificuldade": "dificil",
+  "disciplina": "Segurança da Informação",
+  "distratores": "MD5 rápido, Base64 e texto puro não protegem senhas.",
+  "enunciado": "Para armazenar senhas, a prática recomendada é usar:",
+  "explicacao": "Hash lento com salt dificulta força bruta e ataques com tabelas pré-computadas.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "a mesma chave pública",
+   "qualquer chave do remetente",
+   "a chave simétrica da sessão apenas",
+   "um certificado revogado",
+   "a chave privada correspondente do destinatário"
+  ],
+  "assunto": "Segurança: criptografia assimétrica",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "Segurança da Informação",
+  "distratores": "A chave pública não decifra o que ela cifrou nesse esquema.",
+  "enunciado": "Na criptografia assimétrica usada para sigilo, uma mensagem cifrada com a chave pública do destinatário só pode ser decifrada com:",
+  "explicacao": "O par de chaves é complementar: pública cifra, privada correspondente decifra.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "endereço de e-mail corporativo",
+   "número de matrícula",
+   "dado referente à saúde do titular",
+   "nome completo",
+   "cargo ocupado"
+  ],
+  "assunto": "LGPD: dados sensíveis",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Segurança da Informação",
+  "distratores": "Nome, cargo, matrícula e e-mail são dados pessoais comuns.",
+  "enunciado": "Segundo a LGPD, é exemplo de dado pessoal sensível:",
+  "explicacao": "Dados de saúde são expressamente classificados como sensíveis pela LGPD.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "engenharia social para induzir a vítima a revelar informações",
+   "força bruta em senhas",
+   "exploração de buffer overflow",
+   "interceptação física de cabos",
+   "negação de serviço distribuída"
+  ],
+  "assunto": "Segurança: phishing",
+  "correta": 0,
+  "dificuldade": "facil",
+  "disciplina": "Segurança da Informação",
+  "distratores": "As demais são técnicas distintas de ataque.",
+  "enunciado": "Phishing é um ataque baseado principalmente em:",
+  "explicacao": "Phishing engana a pessoa com mensagens ou páginas falsas.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "senha e pergunta secreta apenas",
+   "duas senhas diferentes",
+   "PIN e senha",
+   "senha e código gerado em aplicativo no celular do usuário",
+   "usuário e senha"
+  ],
+  "assunto": "Segurança: autenticação multifator",
+  "correta": 3,
+  "dificuldade": "facil",
+  "disciplina": "Segurança da Informação",
+  "distratores": "Duas senhas ou PIN e senha são o mesmo fator de conhecimento.",
+  "enunciado": "Um exemplo de autenticação multifator é exigir:",
+  "explicacao": "Combina algo que sabe (senha) com algo que possui (celular/aplicativo).",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "ocultar mensagens de erro",
+   "usar consultas parametrizadas (prepared statements)",
+   "aumentar o tamanho dos campos",
+   "usar apenas GET",
+   "desativar logs"
+  ],
+  "assunto": "Segurança: SQL injection",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Segurança da Informação",
+  "distratores": "Ocultar erros e mudar método HTTP não impedem a injeção.",
+  "enunciado": "A defesa mais eficaz contra SQL injection em consultas com entrada do usuário é:",
+  "explicacao": "Parâmetros são tratados como dados, não como código SQL.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "acesso total para agilizar o trabalho",
+   "as mesmas permissões do administrador",
+   "permissões permanentes e amplas",
+   "acesso apenas de leitura a tudo",
+   "somente as permissões necessárias para suas funções"
+  ],
+  "assunto": "Segurança: menor privilégio",
+  "correta": 4,
+  "dificuldade": "facil",
+  "disciplina": "Segurança da Informação",
+  "distratores": "Acesso total ou de administrador viola o princípio.",
+  "enunciado": "O princípio do menor privilégio determina que cada usuário ou processo tenha:",
+  "explicacao": "Limitar permissões ao necessário reduz impacto de erros e comprometimentos.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "apenas o aplicativo final ao usuário",
+   "somente banco de dados gerenciado",
+   "infraestrutura virtualizada, como máquinas virtuais, rede e armazenamento",
+   "apenas suporte técnico",
+   "o código-fonte das aplicações do cliente"
+  ],
+  "assunto": "Cloud: modelos de serviço",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "DevOps",
+  "distratores": "Aplicativo final é SaaS; plataforma gerenciada é PaaS.",
+  "enunciado": "No modelo IaaS (Infrastructure as a Service), o provedor fornece principalmente:",
+  "explicacao": "IaaS entrega computação, rede e armazenamento virtualizados; o cliente gerencia SO e aplicações.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "compartilham o kernel do sistema operacional hospedeiro",
+   "cada um executa um kernel completo próprio",
+   "não podem executar aplicações web",
+   "exigem hardware dedicado por contêiner",
+   "são sempre mais lentos para iniciar"
+  ],
+  "assunto": "Cloud e virtualização: Docker",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "DevOps",
+  "distratores": "VMs executam SO completo com kernel próprio; contêineres iniciam rápido.",
+  "enunciado": "Contêineres Docker diferem de máquinas virtuais porque os contêineres:",
+  "explicacao": "Contêineres isolam processos compartilhando o kernel do host, sendo mais leves.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "nó (node)",
+   "serviço (service)",
+   "namespace",
+   "pod",
+   "volume persistente"
+  ],
+  "assunto": "Cloud: Kubernetes",
+  "correta": 3,
+  "dificuldade": "media",
+  "disciplina": "DevOps",
+  "distratores": "Node é a máquina; service expõe rede; namespace organiza recursos.",
+  "enunciado": "No Kubernetes, a menor unidade implantável, que agrupa um ou mais contêineres, é o:",
+  "explicacao": "O pod é a menor unidade de implantação e escalonamento no Kubernetes.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "aumentar CPU e memória de um único servidor",
+   "adicionar mais instâncias para distribuir a carga",
+   "reduzir o número de usuários",
+   "trocar o banco de dados",
+   "aumentar apenas o disco"
+  ],
+  "assunto": "Cloud: escalabilidade",
+  "correta": 1,
+  "dificuldade": "facil",
+  "disciplina": "DevOps",
+  "distratores": "Aumentar recursos de um servidor é escalabilidade vertical.",
+  "enunciado": "Escalabilidade horizontal significa:",
+  "explicacao": "Escalar horizontalmente é adicionar máquinas ou instâncias.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "3 cópias no mesmo disco",
+   "2 cópias em 1 mídia apenas",
+   "1 cópia fora do local e nenhuma local",
+   "3 usuários com acesso e 2 senhas",
+   "3 cópias dos dados, em 2 mídias diferentes, com 1 cópia fora do local"
+  ],
+  "assunto": "Cloud e backup: regra 3-2-1",
+  "correta": 4,
+  "dificuldade": "media",
+  "disciplina": "DevOps",
+  "distratores": "Cópias no mesmo disco ou mídia única não atendem à regra.",
+  "enunciado": "A regra de backup 3-2-1 recomenda manter:",
+  "explicacao": "Três cópias, duas mídias distintas e uma externa protegem contra falhas locais.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "eliminar a causa-raiz de todos os problemas",
+   "restaurar a operação normal do serviço o mais rápido possível",
+   "aprovar mudanças de alto risco",
+   "negociar contratos com fornecedores",
+   "definir a estratégia de negócio"
+  ],
+  "assunto": "Governança: ITIL",
+  "correta": 2,
+  "dificuldade": "media",
+  "disciplina": "Gestão de TI",
+  "distratores": "Mudanças, fornecedores e estratégia são outras práticas.",
+  "enunciado": "No ITIL, a gestão de incidentes tem como objetivo principal:",
+  "explicacao": "Incidentes focam restauração rápida; causa-raiz é gestão de problemas.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "governança e gestão de tecnologia da informação",
+   "desenvolvimento de interfaces móveis",
+   "criptografia de dados",
+   "testes unitários",
+   "modelagem de banco de dados"
+  ],
+  "assunto": "Governança: COBIT",
+  "correta": 0,
+  "dificuldade": "media",
+  "disciplina": "Gestão de TI",
+  "distratores": "Não é framework de desenvolvimento, criptografia ou modelagem.",
+  "enunciado": "O COBIT é um framework voltado principalmente para:",
+  "explicacao": "COBIT estrutura governança e gestão de TI alinhadas aos objetivos da organização.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "o código-fonte do sistema",
+   "a linguagem de programação obrigatória",
+   "os salários da equipe",
+   "níveis de serviço acordados, como disponibilidade e tempos de resposta",
+   "a arquitetura interna do banco"
+  ],
+  "assunto": "Governança: SLA",
+  "correta": 3,
+  "dificuldade": "facil",
+  "disciplina": "Gestão de TI",
+  "distratores": "SLA não define código, salários nem arquitetura interna.",
+  "enunciado": "Um SLA (Service Level Agreement) define, entre outros itens:",
+  "explicacao": "SLA formaliza metas mensuráveis de qualidade do serviço.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "aplicar direto em produção para testar",
+   "avaliar impacto, risco e plano de retorno (rollback)",
+   "ocultar a mudança dos usuários",
+   "desativar o backup",
+   "eliminar registros da mudança"
+  ],
+  "assunto": "Governança: gestão de mudanças",
+  "correta": 1,
+  "dificuldade": "media",
+  "disciplina": "Gestão de TI",
+  "distratores": "Aplicar sem avaliação e sem backup aumenta o risco.",
+  "enunciado": "Na gestão de mudanças de TI, antes de aprovar uma mudança relevante deve-se principalmente:",
+  "explicacao": "Avaliação de impacto e risco com plano de retorno reduz falhas em produção.",
+  "perfil": "infraestrutura"
+ },
+ {
+  "alternativas": [
+   "executa a tarefa",
+   "é consultado antes da decisão",
+   "é apenas informado depois",
+   "apoia tecnicamente a execução",
+   "responde final pela tarefa, aprovando seu resultado"
+  ],
+  "assunto": "Governança: matriz RACI",
+  "correta": 4,
+  "dificuldade": "dificil",
+  "disciplina": "Gestão de TI",
+  "distratores": "Executar é R; consultado é C; informado é I.",
+  "enunciado": "Na matriz RACI, a letra A (Accountable) indica quem:",
+  "explicacao": "Accountable é o responsável final; Responsible executa.",
+  "perfil": "infraestrutura"
+ }
+]

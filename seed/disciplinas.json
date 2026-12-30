@@ -1,0 +1,289 @@
+[
+ {
+  "nome": "Língua Portuguesa",
+  "perfil": "geral",
+  "peso": 2,
+  "assuntos": [
+   "Compreensão e interpretação de textos de gêneros variados",
+   "Reconhecimento de tipos e gêneros textuais",
+   "Domínio da ortografia oficial",
+   "Coesão textual: referenciação, substituição, conectores, tempos e modos verbais",
+   "Estrutura morfossintática: classes de palavras, coordenação e subordinação",
+   "Pontuação, concordância e regência verbal e nominal, crase, pronomes átonos",
+   "Reescrita de frases e parágrafos: significação e reorganização"
+  ]
+ },
+ {
+  "nome": "Raciocínio Lógico e Quantitativo",
+  "perfil": "geral",
+  "peso": 2,
+  "assuntos": [
+   "Estruturas lógicas",
+   "Lógica de argumentação: analogias, inferências, deduções e conclusões",
+   "Lógica sentencial/proposicional: tabelas-verdade, equivalências, diagramas lógicos",
+   "Lógica de primeira ordem",
+   "Princípios de contagem e probabilidade",
+   "Conjuntos: pertinência, inclusão, união, intersecção, Leis de Morgan",
+   "Problemas aritméticos, geométricos e matriciais"
+  ]
+ },
+ {
+  "nome": "Lógica de Programação",
+  "perfil": "desenvolvimento",
+  "peso": 3,
+  "assuntos": [
+   "Construção de algoritmos",
+   "Tipos de dados simples e estruturados, variáveis, constantes, atribuição, E/S",
+   "Avaliação de expressões e funções pré-definidas",
+   "Estruturas de controle, seleção, repetição e desvio; operadores e expressões",
+   "Passagem de parâmetros e recursividade",
+   "Programação estruturada e orientada a objetos (conceitos básicos)",
+   "Métodos de ordenação, pesquisa e hashing"
+  ]
+ },
+ {
+  "nome": "Arquitetura de Software",
+  "perfil": "desenvolvimento",
+  "peso": 3,
+  "assuntos": [
+   "Arquitetura de software e de aplicações; MVC; sistemas de N camadas",
+   "Microsserviços e arquitetura orientada a eventos",
+   "Refatoração e modernização de aplicações",
+   "APIs, API Gateway, ESB e interoperabilidade",
+   "Cloud Native e conteinerização",
+   "Padrões de design (design patterns) e componentização",
+   "Servidores de aplicações (conceitos básicos)",
+   "Frameworks de persistência e mapeamento objeto-relacional",
+   "Mensageria; SOAP, REST, XML, XSLT, UDDI, WSDL, JSON, RMI, XMLHttpRequest",
+   "DevOps, CI/CD, gerência de configuração (Git), integração contínua",
+   "Arquitetura Web, Web Standards (W3C) e arquitetura mobile",
+   "Gestão de ativos"
+  ]
+ },
+ {
+  "nome": "Engenharia de Software",
+  "perfil": "desenvolvimento",
+  "peso": 3,
+  "assuntos": [
+   "Conceitos e técnicas do projeto de software; processo interativo e incremental",
+   "Práticas ágeis de desenvolvimento; Scrum e Kanban",
+   "BDD, TDD e ATDD",
+   "Elicitação e gerenciamento de requisitos",
+   "Requisitos e experiência do usuário; histórias do usuário; critérios de aceitação",
+   "Prototipação, projeto centrado no usuário, storytelling, MVP",
+   "Testes de software: unitário, integração, funcional, aceitação, desempenho, carga, vulnerabilidade",
+   "Ferramentas de automatização de testes",
+   "Análise por pontos de função (IFPUG e NESMA)"
+  ]
+ },
+ {
+  "nome": "Linguagens e Tecnologias de Programação",
+  "perfil": "desenvolvimento",
+  "peso": 3,
+  "assuntos": [
+   "Características estruturais das linguagens; orientação a objetos",
+   "Threads, escalonamento, primitivas de sincronização e deadlocks",
+   "Tratamento de exceções",
+   "Java e Spring Boot",
+   ".NET Core",
+   "Interfaces ricas: HTML5 e CSS3",
+   "JavaScript",
+   "Python",
+   "HTTP/HTTPS",
+   "Mobile Android/iOS e Ionic",
+   "Refatoração e débito técnico",
+   "Noções de criptografia simétrica e assimétrica; assinatura e certificação digital",
+   "RPA, Low/No Code, IA e Machine Learning"
+  ]
+ },
+ {
+  "nome": "Bancos de Dados",
+  "perfil": "desenvolvimento",
+  "peso": 3,
+  "assuntos": [
+   "Arquitetura de dados; modelagem conceitual, lógica e física",
+   "Abordagem relacional, normalização e integridade referencial",
+   "Metadados e modelagem dimensional",
+   "Avaliação e engenharia reversa de modelos",
+   "SQL, DDL e DML",
+   "SGBD; ACID; independência de dados; transações; performance",
+   "NoSQL",
+   "Integração de dados: ETL, transferência de arquivos, integração via base",
+   "Qualidade de dados, dados mestres/de referência, Data Lakes e Big Data",
+   "Relatórios/dashboards BI e self BI",
+   "Governança de dados e DAMA-DMBoK",
+   "Administração de SGBD: IBM DB2, MS SQL Server, PostgreSQL"
+  ]
+ },
+ {
+  "nome": "Computação em Nuvem",
+  "perfil": "desenvolvimento",
+  "peso": 2,
+  "assuntos": [
+   "Conceitos básicos; tipologia IaaS/PaaS/SaaS",
+   "Modelo privada/pública/híbrida",
+   "Benefícios, alta disponibilidade, escalabilidade, elasticidade, recuperação de desastres",
+   "Componentes centrais: regiões, zonas de disponibilidade, subscrições, grupos de gestão",
+   "Identidade, privacidade, conformidade e segurança na nuvem",
+   "IaC e automação"
+  ]
+ },
+ {
+  "nome": "Arquitetura de Computadores",
+  "perfil": "infraestrutura",
+  "peso": 2,
+  "assuntos": [
+   "Organização e funcionamento de processadores, memória, armazenamento e periféricos de E/S",
+   "Execução de instruções, paralelismo e multiprocessamento"
+  ]
+ },
+ {
+  "nome": "Segurança da Informação",
+  "perfil": "infraestrutura",
+  "peso": 3,
+  "assuntos": [
+   "Confidencialidade, integridade e disponibilidade",
+   "Autenticação, autorização e auditoria de logs; classificação da informação",
+   "Segurança física e lógica",
+   "Criptografia simétrica e assimétrica, hash, ICP-Brasil, assinatura e certificação digital",
+   "Controles de acesso: senha, cartões, biometria",
+   "Vulnerabilidades Web: injeção, quebra de autenticação/sessão, XSS",
+   "VPN e SSL/TLS",
+   "Vulnerabilidades móveis: vazamento de dados, spyware, malware",
+   "Perímetro: firewall Proxy, NGFW, IDS/IPS, gateway VPN",
+   "Antivírus, honeypot/honeynet e códigos maliciosos (vírus, worms, ransomware etc.)",
+   "ISO/IEC 27001, 27002 e 27701",
+   "Privacidade e proteção de dados: LGPD, titulares, controladores e operadores",
+   "Biometria, FAR e FRR; engenharia social",
+   "Desenvolvimento seguro (SDLC, CLASP)",
+   "Segurança sem fio: EAP, WEP, WPA, WPA2",
+   "Ataques: DDoS, DoS, DNS Spoofing, eavesdropping, phishing, brute force, port scanning",
+   "Segurança em Windows, Linux, iOS e Android",
+   "Configuração/administração/logs de proxy, correio eletrônico e HTTP"
+  ]
+ },
+ {
+  "nome": "Sistemas Operacionais",
+  "perfil": "infraestrutura",
+  "peso": 3,
+  "assuntos": [
+   "Windows Server 2012+: DNS, DHCP, Exchange, Active Directory, GPO, Failover Clustering, Kerberos/NTLM, File Server",
+   "Linux: EXT4, BTRFS, XFS, LVM, gerenciamento de processos",
+   "Gerenciamento de memória, processos e E/S; processos e threads",
+   "Memória real/virtual, paginação, segmentação, swap",
+   "Processamento batch e transacional",
+   "Usuários, grupos, permissões e controles de acesso; LDAP",
+   "Virtualização de servidores e alta disponibilidade",
+   "Containers e orquestração",
+   "Contingência e continuidade",
+   "Computação em nuvem: tipos e IaaS, PaaS, CaaS, SaaS"
+  ]
+ },
+ {
+  "nome": "Redes de Computadores",
+  "perfil": "infraestrutura",
+  "peso": 3,
+  "assuntos": [
+   "Modelo OSI e arquitetura TCP/IP",
+   "Topologias e cabeamento estruturado (ABNT NBR 14565, 16665, EIA/TIA-568)",
+   "LAN, MAN e WAN; ativos: gateways, hubs, repetidores, bridges, switches, roteadores",
+   "Protocolos TCP, IP, UDP, ICMP, HTTP, HTTPS, SMTP, IMAP, DNS, DHCP, SSH, LDAP, RDP",
+   "IPv4, IPv6, CIDR, NAT e PAT",
+   "Comutação na camada de enlace; Spanning Tree (802.1d); 802.2 LLC",
+   "MPLS e SD-WAN",
+   "VLAN (802.1Q); subcamada MAC e LLC; IEEE 802.3; Fast/Gigabit Ethernet",
+   "IEEE 802.11, gerações Wi-Fi, família 802.1x, EAP/WEP/WPA/WPA2",
+   "Roteamento OSPF, BGP, RIP, VRRP e HSRP",
+   "VoIP, SIP e QoS; serviços integrados e diferenciados",
+   "Gerenciamento de redes: SNMP, MIBs, NMSs e agentes"
+  ]
+ },
+ {
+  "nome": "Armazenamento de Dados",
+  "perfil": "infraestrutura",
+  "peso": 2,
+  "assuntos": [
+   "Disco híbrido e all flash; níveis de RAID",
+   "DAS, NAS, SAN e software defined storage",
+   "Object store, CAS e ILM",
+   "Política de backup: cópias totais, incrementais e diferenciais; snapshots",
+   "SAN: iSCSI, FCP, zonning, multipathing, VSAN, Fabric; NAS: CIFS, NFS",
+   "Desempenho: IOPS, throughput, IO sequencial/randômico, cache, prefetch",
+   "Thin provisioning e desduplicação"
+  ]
+ },
+ {
+  "nome": "Banco de Dados",
+  "perfil": "infraestrutura",
+  "peso": 3,
+  "assuntos": [
+   "Conceitos e fundamentos; SGBD: instalação, administração, configuração",
+   "Esquema, campos, registros, índices, relacionamentos, triggers, stored procedures",
+   "Projeto/modelagem relacional, MER, IDEF1X, projeto lógico, modelo relacional",
+   "BD distribuídos; normalização 1FN, 2FN, 3FN; álgebra relacional",
+   "Administração DB2, PostgreSQL e SQL Server; ACID",
+   "SQL: consultas, subconsultas, triggers, views, functions, packages, cursores, arrays",
+   "Concorrência e otimização de consultas",
+   "BI, Data Warehouse, Data Mart, Data Mining, Data Lake, ETL, OLAP, CRISP-DM",
+   "Big Data e processamento distribuído",
+   "NoSQL colunas/grafos/documentos; ElasticSearch"
+  ]
+ },
+ {
+  "nome": "Linguagens de Programação",
+  "perfil": "infraestrutura",
+  "peso": 2,
+  "assuntos": [
+   "Infraestrutura como código e orquestração",
+   "Shell Bash, shell script, PowerShell e Python"
+  ]
+ },
+ {
+  "nome": "Gestão de TI",
+  "perfil": "infraestrutura",
+  "peso": 2,
+  "assuntos": [
+   "PMBOK 7: conceitos, ciclo de vida e estrutura",
+   "ITIL v4: conceitos básicos e conceitos-chave",
+   "ITIL v4: dimensões, SVS e práticas",
+   "ITIL v4: configuração, evento, incidente, problema, mudança e liberação"
+  ]
+ },
+ {
+  "nome": "DevOps",
+  "perfil": "infraestrutura",
+  "peso": 3,
+  "assuntos": [
+   "Infraestrutura ágil, automatização e gerenciamento de configuração (Puppet, Jenkins, Git)",
+   "Conceitos DevOps e entrega contínua",
+   "IaC",
+   "Microsserviços, APIs e serverless",
+   "Ferramentas: Jenkins, Ansible, Kubernetes, OpenShift, Terraform",
+   "Continuous Monitoring e Log Analytics; monitoramento e diagnóstico",
+   "Clusterização, alta disponibilidade e escalabilidade"
+  ]
+ },
+ {
+  "nome": "Gerenciadores de Filas e Barramento de Serviços",
+  "perfil": "infraestrutura",
+  "peso": 2,
+  "assuntos": [
+   "Conceitos de filas, SOA e barramento",
+   "Ferramenta de gerenciamento de filas",
+   "Ferramentas de barramento e mensageria",
+   "Administração de componentes e fluxo de mensagens",
+   "Troubleshooting"
+  ]
+ },
+ {
+  "nome": "Containers de Aplicação",
+  "perfil": "infraestrutura",
+  "peso": 2,
+  "assuntos": [
+   "Conceitos básicos",
+   "Instalação e configuração",
+   "Deploy de aplicações Java e .NET",
+   "Troubleshooting"
+  ]
+ }
+]

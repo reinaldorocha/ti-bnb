@@ -1,0 +1,326 @@
+[
+ {
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Revisão geral",
+  "titulo": "Português para concursos: revisão completa em 3 horas",
+  "canal": "Filipe com Fé",
+  "url": "https://www.youtube.com/watch?v=2ODrvCzcuLk",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Língua Portuguesa",
+  "assunto": "Interpretação de texto",
+  "titulo": "Interpretação de texto Cebraspe (prof. Letícia Bastos)",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=101WdX9P_tY",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "assunto": "Questões Cebraspe",
+  "titulo": "Prova INSS 2022 Cebraspe resolvida (raciocínio lógico)",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=auhF3CtSHw0",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "assunto": "Lógica proposicional",
+  "titulo": "Proposições e conectivos lógicos",
+  "canal": "MATEMIX",
+  "url": "https://www.youtube.com/watch?v=5Css5WyqVzE",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "assunto": "Contagem e probabilidade",
+  "titulo": "Probabilidade e contagem",
+  "canal": "Prof. Lucas Pereira",
+  "url": "https://www.youtube.com/watch?v=R8WyWHPlnMc",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Lógica de Programação",
+  "assunto": "Hashing, ordenação e pesquisa",
+  "titulo": "Tabela Hash e Árvore AVL do ZERO para CONCURSOS",
+  "canal": "devDrica",
+  "url": "https://www.youtube.com/watch?v=ExX7t1_9pj4",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Arquitetura de Software",
+  "assunto": "Microsserviços",
+  "titulo": "Monolito, microsserviços ou serverless?",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=Q1zsrE5csC8",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Arquitetura de Software",
+  "assunto": "Mensageria e filas (inglês)",
+  "titulo": "Why Food Apps Never Lose Your Order (Queues & Kafka)",
+  "canal": "System Design with Vineet",
+  "url": "https://www.youtube.com/watch?v=1lYH2GHH-NQ",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Engenharia de Software",
+  "assunto": "Scrum e Kanban",
+  "titulo": "Scrum e Kanban",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=nmP_b-5kN_g",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Engenharia de Software",
+  "assunto": "Práticas ágeis",
+  "titulo": "Gestão ágil",
+  "canal": "Coisa de Concurseiro",
+  "url": "https://www.youtube.com/watch?v=ydZmzyHKf9k",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Engenharia de Software",
+  "assunto": "TDD e testes",
+  "titulo": "TDD (test-driven development)",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=Nv_xIpZTsjw",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "assunto": "Java e orientação a objetos",
+  "titulo": "Interfaces e classe anônima em Java (Java Total · Aula 23)",
+  "canal": "Fala Guys",
+  "url": "https://www.youtube.com/watch?v=zX4MUO3wwSg",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "assunto": "Python",
+  "titulo": "Python para iniciantes",
+  "canal": "Área Tech Angola",
+  "url": "https://www.youtube.com/watch?v=nisV8nojubI",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "assunto": "JavaScript",
+  "titulo": "JavaScript do zero",
+  "canal": "Desvendando o Código",
+  "url": "https://www.youtube.com/watch?v=liXX1AoAGZI",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "assunto": "IA e Machine Learning",
+  "titulo": "Aula 1 - Introdução ao Machine Learning",
+  "canal": "DATA ICMC",
+  "url": "https://www.youtube.com/watch?v=AQT1yLwHlnA",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Bancos de Dados",
+  "assunto": "SQL, JOIN e subconsultas",
+  "titulo": "SQL no BigQuery | Aula 2 · Intermediário (JOIN, WITH, datas e textos)",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=pPTgVUnsztk",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Bancos de Dados",
+  "assunto": "Normalização (inglês)",
+  "titulo": "Normalização 1NF–3NF",
+  "canal": "Learn With Jaby",
+  "url": "https://www.youtube.com/watch?v=pfC2o9Eq1i4",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Bancos de Dados",
+  "assunto": "NoSQL",
+  "titulo": "NoSQL na Prática — Aula 01",
+  "canal": "Talk Sudoers",
+  "url": "https://www.youtube.com/watch?v=t1CZ05n-Zn0",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Bancos de Dados",
+  "assunto": "Modelagem conceitual (MER)",
+  "titulo": "MER — diagramas entidade-relacionamento",
+  "canal": "Plinio Vilela",
+  "url": "https://www.youtube.com/watch?v=fwwul3eA3B0",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Bancos de Dados",
+  "assunto": "SQL/DDL e integridade",
+  "titulo": "Constraints SQL",
+  "canal": "Hashtag Programação",
+  "url": "https://www.youtube.com/watch?v=8cIqYHwoDgE",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Computação em Nuvem",
+  "assunto": "IaaS/PaaS/SaaS (inglês)",
+  "titulo": "IaaS vs PaaS vs SaaS vs Serverless, Explained in 4 Minutes",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=8h9H5sPjyn4",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Segurança da Informação",
+  "assunto": "ISO/IEC 27001 e 27002",
+  "titulo": "ISO 27001/27002 para Cebraspe",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=fw-7qr9QFGA",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Segurança da Informação",
+  "assunto": "Criptografia",
+  "titulo": "Criptografia simétrica/assimétrica e hash",
+  "canal": "Simplifica Concursos",
+  "url": "https://www.youtube.com/watch?v=LIHUd_y_u0g",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Segurança da Informação",
+  "assunto": "LGPD e privacidade",
+  "titulo": "LGPD empresarial",
+  "canal": "Kultivi",
+  "url": "https://www.youtube.com/watch?v=PN4HBVoLa80",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Segurança da Informação",
+  "assunto": "Ataques (DDoS, phishing etc.)",
+  "titulo": "Ataques a redes",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=KlUnKprZpt0",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Redes de Computadores",
+  "assunto": "Modelo OSI e TCP/IP",
+  "titulo": "Modelo OSI e TCP/IP",
+  "canal": "Obed's Cybersecurity's Channel",
+  "url": "https://www.youtube.com/watch?v=yIWoiI4bZzE",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Redes de Computadores",
+  "assunto": "VLAN 802.1Q (inglês)",
+  "titulo": "VLAN tutorial",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=NmWi1IdZXJA",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Redes de Computadores",
+  "assunto": "Roteamento OSPF/BGP/RIP (inglês)",
+  "titulo": "Protocolos de roteamento",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=O3lMudUEGGA",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Sistemas Operacionais",
+  "assunto": "Linux e permissões",
+  "titulo": "Permissões Linux",
+  "canal": "Tecnologia WS",
+  "url": "https://www.youtube.com/watch?v=xX5-8uPyh3I",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Sistemas Operacionais",
+  "assunto": "Windows Server: AD, DNS, DHCP, GPO",
+  "titulo": "Windows Server — AD, DNS, DHCP, GPO",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=B_UyIr5PV5o",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Armazenamento de Dados",
+  "assunto": "RAID (inglês)",
+  "titulo": "RAID 0/1/5/6/10 explicado",
+  "canal": "10-Minute IT Roadmap",
+  "url": "https://www.youtube.com/watch?v=WgOtx4hrW_Y",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Armazenamento de Dados",
+  "assunto": "Política de backup",
+  "titulo": "Backup, alta disponibilidade e failover",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=R4oIW8YGYCU",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Gestão de TI",
+  "assunto": "ITIL v4",
+  "titulo": "ITIL v4 — fundamentos",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=C8DgXbFFOOw",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "Gestão de TI",
+  "assunto": "PMBOK",
+  "titulo": "PMBOK em projetos de software",
+  "canal": "",
+  "url": "https://www.youtube.com/watch?v=51WhFRPXhaQ",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "DevOps",
+  "assunto": "CI/CD",
+  "titulo": "CI/CD",
+  "canal": "TBX Tech",
+  "url": "https://www.youtube.com/watch?v=wBRiqHT0024",
+  "nivel": "",
+  "duracao": ""
+ },
+ {
+  "disciplina": "DevOps",
+  "assunto": "Kubernetes e orquestração",
+  "titulo": "Kubernetes",
+  "canal": "Entenda Tec",
+  "url": "https://www.youtube.com/watch?v=6B8hUHHQ-IM",
+  "nivel": "",
+  "duracao": ""
+ }
+]

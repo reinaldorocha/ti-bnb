@@ -1,0 +1,434 @@
+[
+ {
+  "assunto": "Crase",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Quando ocorre crase?",
+  "verso": "Quando a preposição a se funde com o artigo definido feminino a(s) ou com a inicial de aquele(s)/aquela(s)/aquilo."
+ },
+ {
+  "assunto": "Concordância",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Fazer indicando tempo: faz ou fazem dois anos?",
+  "verso": "Faz dois anos. Fazer temporal é impessoal, sempre na terceira pessoa do singular."
+ },
+ {
+  "assunto": "Regência",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Assistir no sentido de presenciar pede qual preposição?",
+  "verso": "Assistir a: assistimos ao filme. No sentido de ajudar, é transitivo direto."
+ },
+ {
+  "assunto": "Pronomes relativos",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Como usar cujo corretamente?",
+  "verso": "Cujo indica posse, concorda com o possuído e não admite artigo depois: o livro cujo autor..."
+ },
+ {
+  "assunto": "Pontuação",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Como pontuar um aposto explicativo?",
+  "verso": "Entre vírgulas: Brasília, capital do país, sediará o evento."
+ },
+ {
+  "assunto": "Sintaxe",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Precisa-se de técnicos: qual é o sujeito?",
+  "verso": "Sujeito indeterminado: verbo transitivo indireto + se é índice de indeterminação."
+ },
+ {
+  "assunto": "Semântica",
+  "disciplina": "Língua Portuguesa",
+  "frente": "O que é polissemia?",
+  "verso": "Uma mesma palavra com vários sentidos conforme o contexto, como banco (assento/instituição)."
+ },
+ {
+  "assunto": "Coesão",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Portanto expressa qual relação?",
+  "verso": "Conclusão. Oposição: mas; causa: porque; adição: além disso."
+ },
+ {
+  "assunto": "Voz verbal",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Como se forma a voz passiva analítica?",
+  "verso": "Verbo ser + particípio, podendo ter agente da passiva: foi aprovado pela diretoria."
+ },
+ {
+  "assunto": "Acentuação",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Ideia, voo e heroico levam acento?",
+  "verso": "Não. Ditongos abertos ei/oi em paroxítonas e vogais dobradas perderam o acento."
+ },
+ {
+  "assunto": "Concessão",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Embora introduz qual relação lógica?",
+  "verso": "Concessão: fato que poderia impedir, mas não impede a ação principal."
+ },
+ {
+  "assunto": "Ortografia",
+  "disciplina": "Língua Portuguesa",
+  "frente": "Exceção ou excessão?",
+  "verso": "Exceção, com c e ç. Análise e paralisar grafam-se com s."
+ },
+ {
+  "assunto": "Quantificadores",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Qual é a negação de todo A é B?",
+  "verso": "Algum A não é B (existe pelo menos um A que não é B)."
+ },
+ {
+  "assunto": "Condicional",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Qual é a negação de se p, então q?",
+  "verso": "p e não q. A condicional só é falsa com antecedente verdadeiro e consequente falso."
+ },
+ {
+  "assunto": "Condicional",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Qual proposição equivale a se p, então q?",
+  "verso": "A contrapositiva: se não q, então não p. Também: não p ou q."
+ },
+ {
+  "assunto": "Inferência",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "O que é modus tollens?",
+  "verso": "De p implica q e não q, conclui-se não p."
+ },
+ {
+  "assunto": "Porcentagem",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Aumento de 20% seguido de desconto de 20% resulta em?",
+  "verso": "Redução de 4%: 100 x 1,20 x 0,80 = 96."
+ },
+ {
+  "assunto": "Conjuntos",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Fórmula da união de dois conjuntos?",
+  "verso": "n(A união B) = n(A) + n(B) - n(A interseção B)."
+ },
+ {
+  "assunto": "Probabilidade",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Probabilidade clássica: como calcular?",
+  "verso": "Casos favoráveis divididos pelos casos possíveis equiprováveis."
+ },
+ {
+  "assunto": "Juros simples",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Fórmula dos juros simples?",
+  "verso": "J = C x i x t, com taxa e tempo na mesma unidade."
+ },
+ {
+  "assunto": "Combinatória",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Comissão sem cargos: combinação ou arranjo?",
+  "verso": "Combinação, pois a ordem não importa: C(n,k) = n!/(k!(n-k)!)."
+ },
+ {
+  "assunto": "Média",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Como calcular a média aritmética?",
+  "verso": "Soma dos valores dividida pela quantidade de valores."
+ },
+ {
+  "assunto": "Proporção",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "Máquinas e tempo são grandezas diretas ou inversas?",
+  "verso": "Inversas: mais máquinas, menos tempo para o mesmo lote."
+ },
+ {
+  "assunto": "Sequências",
+  "disciplina": "Raciocínio Lógico e Quantitativo",
+  "frente": "2, 6, 12, 20, 30: qual é o próximo?",
+  "verso": "42. As diferenças crescem de 2 em 2: 4, 6, 8, 10, 12."
+ },
+ {
+  "assunto": "Java e OO",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "frente": "O que é encapsulamento?",
+  "verso": "Proteger o estado interno com atributos privados e acesso controlado por métodos."
+ },
+ {
+  "assunto": "Java e OO",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "frente": "Sobrescrita x sobrecarga em Java?",
+  "verso": "Sobrescrita redefine método herdado com mesma assinatura; sobrecarga usa parâmetros diferentes."
+ },
+ {
+  "assunto": "Java e OO",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "frente": "Quantas classes e interfaces uma classe Java pode herdar/implementar?",
+  "verso": "Estende uma única classe e implementa várias interfaces."
+ },
+ {
+  "assunto": "Java",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "frente": "Contrato equals/hashCode?",
+  "verso": "Objetos iguais por equals devem ter o mesmo hashCode."
+ },
+ {
+  "assunto": "Java",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "frente": "Exceção checked x unchecked?",
+  "verso": "Checked exige captura ou throws (IOException); unchecked é RuntimeException."
+ },
+ {
+  "assunto": "Java",
+  "disciplina": "Linguagens e Tecnologias de Programação",
+  "frente": "Para que servem generics?",
+  "verso": "Verificação de tipos em compilação e menos casts, como em List<String>."
+ },
+ {
+  "assunto": "Estruturas de dados",
+  "disciplina": "Lógica de Programação",
+  "frente": "Pilha x fila?",
+  "verso": "Pilha é LIFO (último entra, primeiro sai); fila é FIFO (primeiro entra, primeiro sai)."
+ },
+ {
+  "assunto": "Algoritmos",
+  "disciplina": "Lógica de Programação",
+  "frente": "BFS usa qual estrutura? E DFS?",
+  "verso": "Busca em largura usa fila; busca em profundidade usa pilha (ou recursão)."
+ },
+ {
+  "assunto": "Algoritmos",
+  "disciplina": "Lógica de Programação",
+  "frente": "Complexidade da busca binária?",
+  "verso": "O(log n) no pior caso, exigindo vetor ordenado."
+ },
+ {
+  "assunto": "Algoritmos",
+  "disciplina": "Lógica de Programação",
+  "frente": "Pior caso do quicksort?",
+  "verso": "O(n²) com pivôs extremos; caso médio O(n log n)."
+ },
+ {
+  "assunto": "Estruturas de dados",
+  "disciplina": "Lógica de Programação",
+  "frente": "Como o encadeamento separado trata colisões em hash?",
+  "verso": "Cada posição da tabela mantém uma lista dos elementos que colidiram."
+ },
+ {
+  "assunto": "UML",
+  "disciplina": "Engenharia de Software",
+  "frente": "O que é um ator em casos de uso?",
+  "verso": "Papel externo (pessoa ou sistema) que interage com o sistema."
+ },
+ {
+  "assunto": "Scrum",
+  "disciplina": "Engenharia de Software",
+  "frente": "O que é o Sprint Backlog?",
+  "verso": "Itens do Product Backlog selecionados para a Sprint mais o plano de entrega."
+ },
+ {
+  "assunto": "Requisitos",
+  "disciplina": "Engenharia de Software",
+  "frente": "Requisito funcional x não funcional?",
+  "verso": "Funcional diz o que o sistema faz; não funcional, atributos de qualidade como desempenho."
+ },
+ {
+  "assunto": "Kanban",
+  "disciplina": "Engenharia de Software",
+  "frente": "Para que limitar o WIP no Kanban?",
+  "verso": "Reduzir filas e multitarefa e revelar gargalos do fluxo."
+ },
+ {
+  "assunto": "TDD",
+  "disciplina": "Engenharia de Software",
+  "frente": "Ciclo do TDD?",
+  "verso": "Red (teste falha), green (código mínimo passa), refactor (refatorar)."
+ },
+ {
+  "assunto": "Banco de dados",
+  "disciplina": "Bancos de Dados",
+  "frente": "Características da chave primária?",
+  "verso": "Identifica unicamente cada linha, não aceita nulo e pode ser composta."
+ },
+ {
+  "assunto": "SQL",
+  "disciplina": "Engenharia de Software",
+  "frente": "INNER JOIN x LEFT JOIN?",
+  "verso": "Inner mantém só correspondências; left mantém todas as linhas da esquerda."
+ },
+ {
+  "assunto": "Normalização",
+  "disciplina": "Engenharia de Software",
+  "frente": "O que a 2FN elimina?",
+  "verso": "Dependências parciais de atributos não-chave em relação a parte da chave composta."
+ },
+ {
+  "assunto": "Banco de dados",
+  "disciplina": "Bancos de Dados",
+  "frente": "Índices: benefício e custo?",
+  "verso": "Aceleram leituras, mas encarecem inserções e atualizações pela manutenção."
+ },
+ {
+  "assunto": "Transações",
+  "disciplina": "Engenharia de Software",
+  "frente": "O que significa ACID?",
+  "verso": "Atomicidade, Consistência, Isolamento e Durabilidade."
+ },
+ {
+  "assunto": "REST e HTTP",
+  "disciplina": "Engenharia de Software",
+  "frente": "REST é stateless: o que isso significa?",
+  "verso": "O servidor não guarda estado de sessão; cada requisição traz o necessário."
+ },
+ {
+  "assunto": "REST e HTTP",
+  "disciplina": "Engenharia de Software",
+  "frente": "Status HTTP de recurso criado e método idempotente de substituição?",
+  "verso": "201 Created; PUT é idempotente, POST não é garantidamente."
+ },
+ {
+  "assunto": "Padrões de projeto",
+  "disciplina": "Arquitetura de Software",
+  "frente": "Singleton, Observer e Factory Method em uma frase cada?",
+  "verso": "Singleton: instância única. Observer: notifica inscritos. Factory Method: delega a criação desacoplando classes concretas."
+ },
+ {
+  "assunto": "Redes",
+  "disciplina": "Redes de Computadores",
+  "frente": "TCP x UDP?",
+  "verso": "TCP é orientado a conexão e confiável; UDP é leve, sem garantia, bom para tempo real."
+ },
+ {
+  "assunto": "Redes",
+  "disciplina": "Redes de Computadores",
+  "frente": "Quantos hosts utilizáveis em um /24?",
+  "verso": "254: 256 endereços menos rede e broadcast."
+ },
+ {
+  "assunto": "Redes",
+  "disciplina": "Redes de Computadores",
+  "frente": "DNS, DHCP e NAT: funções?",
+  "verso": "DNS resolve nomes em IPs; DHCP atribui IPs; NAT traduz IPs privados para públicos."
+ },
+ {
+  "assunto": "Redes",
+  "disciplina": "Redes de Computadores",
+  "frente": "Porta padrão do HTTPS e camada OSI das portas?",
+  "verso": "443; portas pertencem à camada de transporte (TCP/UDP)."
+ },
+ {
+  "assunto": "Sistemas operacionais",
+  "disciplina": "Sistemas Operacionais",
+  "frente": "Threads x processos quanto à memória?",
+  "verso": "Threads compartilham o espaço do processo; processos têm espaços isolados."
+ },
+ {
+  "assunto": "Linux",
+  "disciplina": "Sistemas Operacionais",
+  "frente": "O que significa permissão 755?",
+  "verso": "rwxr-xr-x: dono com leitura, escrita e execução; grupo e outros com leitura e execução."
+ },
+ {
+  "assunto": "Sistemas operacionais",
+  "disciplina": "Sistemas Operacionais",
+  "frente": "Como funciona o round-robin?",
+  "verso": "Cada processo pronto usa a CPU por uma fatia de tempo (quantum), em rodízio."
+ },
+ {
+  "assunto": "Sistemas operacionais",
+  "disciplina": "Sistemas Operacionais",
+  "frente": "O que é paginação?",
+  "verso": "Dividir memória em páginas de tamanho fixo mapeadas em quadros físicos."
+ },
+ {
+  "assunto": "Sistemas operacionais",
+  "disciplina": "Sistemas Operacionais",
+  "frente": "Quais são as condições de deadlock?",
+  "verso": "Exclusão mútua, posse e espera, não preempção e espera circular."
+ },
+ {
+  "assunto": "Linux",
+  "disciplina": "Sistemas Operacionais",
+  "frente": "O que faz o pipe | no shell?",
+  "verso": "Conecta a saída padrão de um comando à entrada padrão do próximo."
+ },
+ {
+  "assunto": "Segurança",
+  "disciplina": "Segurança da Informação",
+  "frente": "Como armazenar senhas com segurança?",
+  "verso": "Hash lento com salt único por senha, como bcrypt; nunca texto puro ou MD5 sem salt."
+ },
+ {
+  "assunto": "Criptografia",
+  "disciplina": "Segurança da Informação",
+  "frente": "Cifrou com a chave pública: quem decifra?",
+  "verso": "Apenas a chave privada correspondente do destinatário."
+ },
+ {
+  "assunto": "LGPD",
+  "disciplina": "Segurança da Informação",
+  "frente": "Exemplos de dados pessoais sensíveis na LGPD?",
+  "verso": "Saúde, biometria, origem racial/étnica, convicção religiosa, opinião política, vida sexual."
+ },
+ {
+  "assunto": "Segurança",
+  "disciplina": "Segurança da Informação",
+  "frente": "O que é phishing?",
+  "verso": "Engenharia social com mensagens ou páginas falsas para roubar informações."
+ },
+ {
+  "assunto": "Segurança",
+  "disciplina": "Segurança da Informação",
+  "frente": "O que caracteriza autenticação multifator?",
+  "verso": "Combinar fatores de categorias distintas: saber, possuir e ser (biometria)."
+ },
+ {
+  "assunto": "Segurança",
+  "disciplina": "Segurança da Informação",
+  "frente": "Defesa principal contra SQL injection?",
+  "verso": "Consultas parametrizadas (prepared statements), tratando entrada como dado."
+ },
+ {
+  "assunto": "Segurança",
+  "disciplina": "Segurança da Informação",
+  "frente": "Princípio do menor privilégio?",
+  "verso": "Cada usuário/processo só com as permissões necessárias às suas funções."
+ },
+ {
+  "assunto": "Cloud",
+  "disciplina": "DevOps",
+  "frente": "IaaS, PaaS e SaaS em resumo?",
+  "verso": "IaaS: infraestrutura virtualizada. PaaS: plataforma gerenciada. SaaS: aplicativo final."
+ },
+ {
+  "assunto": "Virtualização",
+  "disciplina": "Segurança da Informação",
+  "frente": "Contêiner x máquina virtual?",
+  "verso": "Contêiner compartilha o kernel do host e é leve; VM executa SO completo com kernel próprio."
+ },
+ {
+  "assunto": "Kubernetes",
+  "disciplina": "Segurança da Informação",
+  "frente": "Qual é a menor unidade implantável do Kubernetes?",
+  "verso": "O pod, que agrupa um ou mais contêineres."
+ },
+ {
+  "assunto": "Cloud",
+  "disciplina": "DevOps",
+  "frente": "Escalabilidade horizontal x vertical?",
+  "verso": "Horizontal adiciona instâncias; vertical aumenta recursos de um servidor."
+ },
+ {
+  "assunto": "Backup",
+  "disciplina": "Segurança da Informação",
+  "frente": "O que recomenda a regra 3-2-1?",
+  "verso": "3 cópias, em 2 mídias diferentes, com 1 cópia fora do local."
+ },
+ {
+  "assunto": "Governança",
+  "disciplina": "Gestão de TI",
+  "frente": "ITIL: incidente x problema?",
+  "verso": "Incidente busca restaurar o serviço rápido; problema investiga a causa-raiz."
+ },
+ {
+  "assunto": "Governança",
+  "disciplina": "Gestão de TI",
+  "frente": "COBIT, SLA e RACI-A em resumo?",
+  "verso": "COBIT: governança/gestão de TI. SLA: níveis de serviço acordados. A do RACI responde final pela tarefa."
+ }
+]

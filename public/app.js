@@ -1,0 +1,232 @@
+const $=s=>document.querySelector(s), el=$('#conteudo');
+const api=async(u,o)=>{const r=await fetch(u,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:undefined);const d=await r.json();if(!r.ok)throw new Error(d.erro||('HTTP '+r.status));return d;};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const barra=(pct,cls='')=>`<div class="barra"><div class="${cls||(pct>=70?'':pct>=40?'amarelo':'vermelho')}" style="width:${Math.min(100,pct||0)}%"></div></div>`;
+const corPct=p=>p===null?'':p>=70?'verde':p>=40?'amarelo':'vermelho';
+let settings={};
+const VIEWS=[['dashboard','🏠 Dashboard'],['edital','📋 Edital verticalizado'],['aulas','🎬 Videoaulas'],['questoes','✍️ Questões'],['erradas','❌ Questões erradas'],['simulados','⏱️ Simulados'],['flashcards','🃏 Flashcards'],['cronograma','🗓️ Cronograma'],['estatisticas','📊 Estatísticas'],['biblioteca','📚 Biblioteca'],['github','🐙 GitHub'],['professor','🤖 Professor de IA'],['config','⚙️ Configurações']];
+$('#nav').innerHTML=VIEWS.map(([id,n])=>`<button data-v="${id}">${n}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;$('#sidebar').classList.remove('aberto');}};
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('aberto');
+async function iniciar(){settings=await api('/api/settings');document.documentElement.dataset.tema=settings.tema||'escuro';
+  $('#sideInfo').innerHTML=`${esc(settings.nome)}<br>Perfil-alvo: ${esc(settings.perfil_alvo)}`;
+  rotear();}
+window.addEventListener('hashchange',rotear);
+function rotear(){const v=(location.hash||'#dashboard').slice(1);
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('ativo',b.dataset.v===v));
+  el.innerHTML='<div class="carregando">Carregando…</div>';
+  ({dashboard:vDashboard,edital:vEdital,aulas:vAulas,questoes:()=>vQuestoes('treino'),erradas:()=>vQuestoes('erradas'),
+    simulados:vSimulados,flashcards:vFlash,cronograma:vCronograma,estatisticas:vStats,biblioteca:vBiblioteca,
+    github:vGithub,professor:vProfessor,config:vConfig}[v]||vDashboard)().catch(e=>el.innerHTML=`<div class="aviso">Erro: ${esc(e.message)}</div>`);}
+const AVISO_EDITAL=`<div class="aviso"><strong>Concurso BNB 2027 confirmado</strong> (banca FGV; Especialista Técnico – Analista de Sistema: 110 vagas + 330 CR; remuneração a partir de R$ 7.584,43; 1º semestre de 2027), mas <strong>sem edital publicado</strong>. A trilha abaixo usa o <strong>edital de referência nº 1/2022 (Cebraspe)</strong> como base histórica — aguardando o edital FGV 2027.</div>`;
+
+async function vDashboard(){const d=await api('/api/dashboard');
+  el.innerHTML=`<h1>Olá, ${esc(d.settings.nome)} 👋</h1><p class="sub">Sua preparação para TI no Banco do Nordeste.</p>${AVISO_EDITAL}
+  <div class="grid">
+   <div class="card"><div class="num">${d.editalPct}%</div><div class="rot">Edital de referência concluído (${d.assuntosEstudados}/${d.assuntosTotal} assuntos)</div>${barra(d.editalPct)}</div>
+   <div class="card"><div class="num">${d.aulasConcluidas}/${d.aulasTotal}</div><div class="rot">Videoaulas concluídas</div>${barra(d.aulasTotal?100*d.aulasConcluidas/d.aulasTotal:0)}</div>
+   <div class="card"><div class="num">${d.questoesRespondidas}</div><div class="rot">Questões respondidas · acerto ${d.pctAcerto===null?'—':d.pctAcerto+'%'}</div>${barra(d.pctAcerto||0)}</div>
+   <div class="card"><div class="num">🔥 ${d.streak}</div><div class="rot">Dias seguidos de estudo</div></div>
+   <div class="card"><div class="num">Nv ${d.nivel} · ${d.xp} XP</div><div class="rot">Próximo nível: ${d.xpProxNivel} XP</div>${barra(100*d.xp/d.xpProxNivel)}</div>
+   <div class="card"><div class="num">${d.hojeQuestoes}/${d.metaQuestoes}</div><div class="rot">Meta de questões de hoje</div>${barra(100*d.hojeQuestoes/d.metaQuestoes)}</div>
+   <div class="card"><div class="num">${d.flashcardsHoje}</div><div class="rot">Flashcards para revisar hoje</div><br><button class="btn" onclick="location.hash='flashcards'">Revisar agora</button></div>
+   ${d.recomendacao?`<div class="card"><div class="rot">Próximo foco recomendado</div><h3>${esc(d.recomendacao.nome)}</h3><div class="muted">${d.recomendacao.estudados}/${d.recomendacao.assuntos} assuntos · acerto ${d.recomendacao.pctAcerto===null?'sem dados':d.recomendacao.pctAcerto+'%'}</div><br><button class="btn" onclick="location.hash='edital'">Abrir trilha</button></div>`:''}
+  </div>
+  <h2>Desempenho por disciplina</h2><div class="card">${d.porDisciplina.map(r=>`<div class="linha" style="align-items:center"><span style="flex:2">${esc(r.nome)} <span class="tag">${esc(r.perfil)}</span></span><span style="flex:3">${barra(r.assuntos?100*r.estudados/r.assuntos:0)}</span><span class="muted">${r.estudados}/${r.assuntos} assuntos</span><span class="tag ${corPct(r.pctAcerto)}">${r.pctAcerto===null?'sem questões':r.pctAcerto+'% acerto ('+r.questoes+')'}</span></div>`).join('')}</div>
+  <h2>Conquistas</h2><div class="linha">${d.conquistas.map(c=>`<span class="tag ${c.ok?'verde':''}">${c.ok?'🏅':'🔒'} ${esc(c.nome)}</span>`).join('')}</div>`;}
+
+async function vEdital(){const discs=await api('/api/edital');
+  el.innerHTML=`<h1>Edital verticalizado</h1><p class="sub">Referência: edital nº 1/2022 (Cebraspe) — aguardando edital FGV 2027. Perfil-alvo: <strong>${esc(settings.perfil_alvo)}</strong> (mude em Configurações).</p>${AVISO_EDITAL}
+  ${discs.map(d=>{const est=d.assuntos.filter(a=>a.estudado).length;return `<details class="card" ${est<d.assuntos.length?'open':''}>
+   <summary>${esc(d.nome)} <span class="tag">${esc(d.perfil)}</span> <span class="muted">${est}/${d.assuntos.length} estudados</span></summary>${barra(d.assuntos.length?100*est/d.assuntos.length:0)}
+   <table><tr><th>Assunto</th><th>Estudado</th><th>Revisado</th><th></th></tr>
+   ${d.assuntos.map(a=>`<tr><td>${esc(a.nome)}</td>
+     <td><input class="check" type="checkbox" ${a.estudado?'checked':''} onchange="marcarAssunto(${a.id},'estudado',this.checked)"></td>
+     <td><input class="check" type="checkbox" ${a.revisado?'checked':''} onchange="marcarAssunto(${a.id},'revisado',this.checked)"></td>
+     <td><button class="btn sec" onclick="treinarAssunto('${esc(a.nome).replace(/'/g,"\\'")}')">Questões</button></td></tr>`).join('')}</table></details>`;}).join('')}`;}
+window.marcarAssunto=async(id,campo,valor)=>{await api('/api/assuntos/'+id,{[campo]:valor});};
+window.treinarAssunto=a=>{sessionStorage.assuntoTreino=a;location.hash='questoes';if(location.hash==='#questoes')rotear();};
+
+async function vAulas(){const f=await api('/api/questoes/filtros').catch(()=>({disciplinas:[]}));
+  el.innerHTML=`<h1>Videoaulas</h1><p class="sub">Aulas gratuitas do YouTube mapeadas aos assuntos. Marque o status — fica salvo.</p>
+  <div class="linha"><input id="buscaAula" placeholder="Buscar aula, assunto ou canal…">
+  <select id="statusAula"><option value="">Todos os status</option><option value="nao_iniciada">Não iniciada</option><option value="em_andamento">Em andamento</option><option value="concluida">Concluída</option></select></div>
+  <div id="listaAulas" style="margin-top:14px"></div>`;
+  const carregar=async()=>{const qs=new URLSearchParams({busca:$('#buscaAula').value,status:$('#statusAula').value});
+    const aulas=await api('/api/aulas?'+qs);
+    $('#listaAulas').innerHTML=aulas.length?aulas.map(a=>`<div class="card" style="margin:10px 0">
+      <span class="tag">${esc(a.disciplina)}</span> ${a.complementar?'<span class="tag amarelo">complementar — não constou no edital TI 2022</span>':''}
+      <span class="tag ${a.status==='concluida'?'verde':a.status==='em_andamento'?'amarelo':''}">${a.status.replace('_',' ')}</span>
+      <h3 style="margin-top:8px">${esc(a.titulo)}</h3><div class="muted">${esc(a.assunto)}${a.canal?' · '+esc(a.canal):''}${a.duracao?' · '+esc(a.duracao):''}${a.nivel?' · '+esc(a.nivel):''}</div>
+      <div class="linha" style="margin-top:10px"><a class="btn" style="text-decoration:none;text-align:center" href="${esc(a.url)}" target="_blank" rel="noopener">▶ ASSISTIR AULA</a>
+      <select onchange="statusAula(${a.id},this.value)"><option value="nao_iniciada" ${a.status==='nao_iniciada'?'selected':''}>Não iniciada</option><option value="em_andamento" ${a.status==='em_andamento'?'selected':''}>Em andamento</option><option value="concluida" ${a.status==='concluida'?'selected':''}>Concluída</option></select></div></div>`).join('')
+      :'<div class="aviso">Nenhuma aula encontrada com esse filtro.</div>';};
+  $('#buscaAula').oninput=carregar;$('#statusAula').onchange=carregar;carregar();}
+window.statusAula=async(id,status)=>{await api(`/api/aulas/${id}/status`,{status});rotear();};
+
+let sessaoQ=null;
+async function vQuestoes(modoInicial){const f=await api('/api/questoes/filtros');
+  el.innerHTML=`<h1>${modoInicial==='erradas'?'Questões erradas':'Banco de questões'}</h1>
+  <p class="sub">${f.total} questões <strong>inéditas elaboradas por IA (estilo FGV)</strong> — não são questões oficiais de banca. Correção imediata e comentada.</p>
+  <div class="card"><div class="linha">
+   <select id="modoQ"><option value="aleatorias">Aleatórias</option><option value="disciplina">Por disciplina</option><option value="assunto">Por assunto</option><option value="erradas" ${modoInicial==='erradas'?'selected':''}>Só as que errei</option></select>
+   <select id="discQ"><option value="">— disciplina —</option>${f.disciplinas.map(d=>`<option>${esc(d)}</option>`).join('')}</select>
+   <select id="assQ"><option value="">— assunto —</option>${f.assuntos.map(a=>`<option value="${esc(a.assunto)}">${esc(a.disciplina)} · ${esc(a.assunto)}</option>`).join('')}</select>
+   <select id="qtdQ"><option>5</option><option selected>10</option><option>20</option><option>30</option></select>
+   <button class="btn" id="iniciarQ">Iniciar</button></div></div><div id="areaQ" style="margin-top:14px"></div>`;
+  if(sessionStorage.assuntoTreino){$('#modoQ').value='assunto';$('#assQ').value=sessionStorage.assuntoTreino;sessionStorage.removeItem('assuntoTreino');}
+  $('#iniciarQ').onclick=async()=>{const qs=new URLSearchParams({modo:$('#modoQ').value,disciplina:$('#discQ').value,assunto:$('#assQ').value,limite:$('#qtdQ').value,perfil:settings.perfil_alvo});
+    const qsList=await api('/api/questoes?'+qs);
+    if(!qsList.length){$('#areaQ').innerHTML='<div class="aviso">Nenhuma questão nesse filtro (se for “só as que errei”, parabéns: nada pendente!).</div>';return;}
+    sessaoQ={lista:qsList,i:0,acertos:0};mostrarQuestao();};}
+function mostrarQuestao(){const {lista,i}=sessaoQ;const q=lista[i];const letras='ABCDE';
+  $('#areaQ').innerHTML=`<div class="card"><div class="muted">Questão ${i+1} de ${lista.length} · acertos: ${sessaoQ.acertos}</div>${barra(100*i/lista.length)}
+   <span class="tag">${esc(q.disciplina)}</span> <span class="tag">${esc(q.assunto)}</span> <span class="tag">${esc(q.dificuldade)}</span> <span class="tag amarelo">${esc(q.origem)}</span>
+   <p style="font-size:16px">${esc(q.enunciado)}</p>
+   ${q.alternativas.map((a,j)=>`<button class="alt" onclick="responder(${q.id},${j},this)"><strong>${letras[j]})</strong> ${esc(a)}</button>`).join('')}
+   <div id="feedbackQ"></div></div>`;}
+window.responder=async(id,escolha,btn)=>{const r=await api('/api/respostas',{questao_id:id,escolha,modo:'treino'});
+  document.querySelectorAll('.alt').forEach((b,j)=>{b.disabled=true;if(j===r.correta)b.classList.add('certa');else if(j===escolha)b.classList.add('errada');});
+  if(r.acertou)sessaoQ.acertos++;
+  $('#feedbackQ').innerHTML=`<div class="aviso" style="border-color:${r.acertou?'var(--verde)':'var(--vermelho)'}">
+   <strong>${r.acertou?'✅ Você acertou!':'❌ Você errou.'}</strong> Gabarito: <strong>${'ABCDE'[r.correta]}</strong>
+   <p>${esc(r.explicacao)}</p>${r.distratores?`<p class="muted"><strong>Por que as outras estão erradas:</strong> ${esc(r.distratores)}</p>`:''}
+   <button class="btn" onclick="proximaQ()">${sessaoQ.i+1<sessaoQ.lista.length?'Próxima questão':'Ver resultado'}</button></div>`;};
+window.proximaQ=()=>{sessaoQ.i++;if(sessaoQ.i<sessaoQ.lista.length)mostrarQuestao();
+  else $('#areaQ').innerHTML=`<div class="card"><h2>Sessão concluída 🎉</h2><p>Você acertou <strong>${sessaoQ.acertos} de ${sessaoQ.lista.length}</strong> (${Math.round(100*sessaoQ.acertos/sessaoQ.lista.length)}%).</p><button class="btn" onclick="rotear()">Nova sessão</button> <button class="btn sec" onclick="location.hash='flashcards'">Revisar flashcards</button></div>`;};
+
+let sim=null,timerSim=null;
+async function vSimulados(){const anteriores=await api('/api/simulados');
+  el.innerHTML=`<h1>Simulados</h1>
+  <div class="card"><h3>Modo FGV estimado (2027)</h3><p class="muted">Como o edital FGV 2027 ainda não foi publicado, este modo é uma <strong>estimativa</strong>: questões inéditas de múltipla escolha sorteadas do nosso banco, com cronômetro e relatório por disciplina.</p>
+  <div class="linha"><select id="simPerfil"><option value="desenvolvimento">Desenvolvimento de Sistemas</option><option value="infraestrutura">Infraestrutura e Segurança</option><option value="ambos">Ambos os perfis</option></select>
+  <select id="simQtd"><option>20</option><option>40</option><option selected>60</option></select>
+  <button class="btn" id="iniciarSim">Iniciar simulado</button></div></div>
+  <div class="card" style="margin-top:14px"><h3>Referência 2022 (Cebraspe)</h3><p class="muted">Estrutura histórica: P1 com 50 itens de conhecimentos gerais (Português + Raciocínio Lógico e Quantitativo) e P2 com 70 itens específicos, formato <strong>certo/errado com penalidade de −1</strong> por erro; mínimos P1 10 / P2 21 / total 36. As provas oficiais estão na <a href="#biblioteca">Biblioteca</a> — nosso banco não é a prova oficial.</p></div>
+  <div id="areaSim" style="margin-top:14px"></div>
+  <h2>Simulados anteriores</h2><div class="card">${anteriores.length?`<table><tr><th>Data</th><th>Perfil</th><th>Resultado</th><th>Tempo</th></tr>${anteriores.map(s=>`<tr><td>${esc(s.criado_em)}</td><td>${esc(s.perfil)}</td><td>${s.acertos}/${s.total} (${s.total?Math.round(100*s.acertos/s.total):0}%)</td><td>${Math.floor(s.duracao_seg/60)}min ${s.duracao_seg%60}s</td></tr>`).join('')}</table>`:'<p class="muted">Nenhum simulado feito ainda.</p>'}</div>`;
+  $('#simPerfil').value=settings.perfil_alvo||'ambos';
+  $('#iniciarSim').onclick=async()=>{const d=await api('/api/simulado/novo',{perfil:$('#simPerfil').value,total:Number($('#simQtd').value)});
+    sim={perfil:d.perfil,lista:d.questoes,respostas:{},marcadas:new Set(),i:0,inicio:Date.now()};
+    clearInterval(timerSim);timerSim=setInterval(()=>{const t=$('#tempoSim');if(t)t.textContent=fmtTempo((Date.now()-sim.inicio)/1000);},1000);
+    mostrarSim();};}
+const fmtTempo=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function mostrarSim(){const q=sim.lista[sim.i];const letras='ABCDE';
+  $('#areaSim').innerHTML=`<div class="card"><div class="linha"><span>Questão ${sim.i+1}/${sim.lista.length} · respondidas ${Object.keys(sim.respostas).length}</span>
+   <strong style="flex:0" id="tempoSim">${fmtTempo((Date.now()-sim.inicio)/1000)}</strong></div>${barra(100*Object.keys(sim.respostas).length/sim.lista.length)}
+   <span class="tag">${esc(q.disciplina)}</span> <span class="tag">${esc(q.assunto)}</span>
+   <p style="font-size:16px">${esc(q.enunciado)}</p>
+   ${q.alternativas.map((a,j)=>`<button class="alt ${sim.respostas[q.id]===j?'sel':''}" onclick="respSim(${q.id},${j})"><strong>${letras[j]})</strong> ${esc(a)}</button>`).join('')}
+   <div class="linha"><button class="btn sec" onclick="navSim(-1)" ${sim.i===0?'disabled':''}>← Anterior</button>
+   <button class="btn sec" onclick="marcarSim()">${sim.marcadas.has(q.id)?'🚩 Marcada p/ revisão':'Marcar p/ revisão'}</button>
+   <button class="btn sec" onclick="navSim(1)" ${sim.i===sim.lista.length-1?'disabled':''}>Próxima →</button>
+   <button class="btn" onclick="finalizarSim()">Finalizar e corrigir</button></div>
+   <div class="paleta" style="margin-top:12px">${sim.lista.map((x,j)=>`<button class="${sim.respostas[x.id]!==undefined?'feita':''} ${sim.marcadas.has(x.id)?'marcada':''} ${j===sim.i?'atual':''}" onclick="sim.i=${j};mostrarSim()">${j+1}</button>`).join('')}</div></div>`;}
+window.respSim=(id,j)=>{sim.respostas[id]=j;mostrarSim();};
+window.navSim=d=>{sim.i=Math.min(sim.lista.length-1,Math.max(0,sim.i+d));mostrarSim();};
+window.marcarSim=()=>{const id=sim.lista[sim.i].id;sim.marcadas.has(id)?sim.marcadas.delete(id):sim.marcadas.add(id);mostrarSim();};
+window.finalizarSim=async()=>{const faltam=sim.lista.length-Object.keys(sim.respostas).length;
+  if(faltam&&!confirm(`Faltam ${faltam} questões sem resposta. Finalizar mesmo assim?`))return;
+  clearInterval(timerSim);
+  const r=await api('/api/simulado/finalizar',{perfil:sim.perfil,respostas:sim.respostas,duracao_seg:Math.round((Date.now()-sim.inicio)/1000)});
+  $('#areaSim').innerHTML=`<div class="card"><h2>Resultado: ${r.acertos}/${r.total} (${r.pct}%)</h2>
+   ${Object.entries(r.porDisciplina).map(([d,v])=>`<div class="linha"><span style="flex:2">${esc(d)}</span><span style="flex:3">${barra(100*v.acertos/v.total)}</span><span class="muted">${v.acertos}/${v.total}</span></div>`).join('')}
+   ${r.anteriores.length?`<p class="muted">Anterior: ${r.anteriores[0].acertos}/${r.anteriores[0].total} (${r.anteriores[0].total?Math.round(100*r.anteriores[0].acertos/r.anteriores[0].total):0}%)</p>`:''}
+   <h3>Gabarito comentado</h3>${r.gabarito.map((g,j)=>`<details style="margin:8px 0"><summary>${g.escolha===g.correta?'✅':'❌'} ${j+1}. ${esc(g.disciplina)} · ${esc(g.assunto)} — gabarito ${'ABCDE'[g.correta]} (você: ${'ABCDE'[g.escolha]})</summary><p>${esc(g.enunciado)}</p><p class="muted">${esc(g.explicacao)}</p></details>`).join('')}
+   <button class="btn" onclick="rotear()">Voltar aos simulados</button></div>`;sim=null;};
+
+let filaFlash=[],idxFlash=0,versoVisivel=false;
+async function vFlash(){filaFlash=await api('/api/flashcards?fila=hoje');idxFlash=0;versoVisivel=false;
+  const todos=await api('/api/flashcards');
+  el.innerHTML=`<h1>Flashcards</h1><p class="sub">Repetição espaçada SM-2. Fila de hoje: <strong>${filaFlash.length}</strong> · total no baralho: ${todos.length}</p>
+  <div id="areaFlash"></div>
+  <h2>Criar cartão</h2><div class="card"><label>Frente (pergunta)</label><input id="fFrente"><label>Verso (resposta)</label><input id="fVerso">
+  <div class="linha"><input id="fDisc" placeholder="Disciplina (opcional)"><input id="fAss" placeholder="Assunto (opcional)"><button class="btn" id="criarFlash">Criar</button></div></div>
+  <h2>Importar</h2><div class="card"><p class="muted">Uma linha por cartão, no formato <code>frente;verso</code>.</p>
+  <textarea id="impFlash" rows="4" placeholder="O que é polimorfismo?;Capacidade de objetos responderem à mesma interface de formas distintas"></textarea>
+  <br><button class="btn" id="importarFlash">Importar</button> <span id="impMsg" class="muted"></span></div>`;
+  $('#criarFlash').onclick=async()=>{await api('/api/flashcards',{frente:$('#fFrente').value,verso:$('#fVerso').value,disciplina:$('#fDisc').value,assunto:$('#fAss').value});rotear();};
+  $('#importarFlash').onclick=async()=>{const r=await api('/api/flashcards/importar',{texto:$('#impFlash').value});$('#impMsg').textContent=r.importados+' cartões importados.';setTimeout(rotear,800);};
+  mostrarFlash();}
+function mostrarFlash(){const area=$('#areaFlash');if(!area)return;
+  if(idxFlash>=filaFlash.length){area.innerHTML='<div class="card"><h3>🎉 Fila de hoje concluída!</h3><p class="muted">Volte amanhã para os próximos cartões vencidos.</p></div>';return;}
+  const c=filaFlash[idxFlash];
+  area.innerHTML=`<div class="card"><div class="muted">Cartão ${idxFlash+1} de ${filaFlash.length} · ${esc(c.disciplina)} ${c.assunto?'· '+esc(c.assunto):''} · erros anteriores: ${c.erros}</div>
+   <div class="flash">${esc(versoVisivel?c.verso:c.frente)}</div>
+   ${versoVisivel?`<div class="linha"><button class="btn perigo" onclick="avaliarFlash(${c.id},'errei')">Errei</button>
+     <button class="btn sec" onclick="avaliarFlash(${c.id},'dificil')">Difícil</button>
+     <button class="btn sec" onclick="avaliarFlash(${c.id},'medio')">Médio</button>
+     <button class="btn" onclick="avaliarFlash(${c.id},'facil')">Fácil</button></div>`
+    :`<button class="btn" style="width:100%" onclick="versoVisivel=true;mostrarFlash()">Mostrar resposta</button>`}</div>`;}
+window.avaliarFlash=async(id,avaliacao)=>{await api(`/api/flashcards/${id}/revisar`,{avaliacao});idxFlash++;versoVisivel=false;mostrarFlash();};
+
+async function vCronograma(){const tarefas=await api('/api/cronograma');
+  const diasNomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  el.innerHTML=`<h1>Cronograma inteligente</h1><p class="sub">Distribui os assuntos pendentes da semana (específicas têm prioridade), com revisões diárias e simulado no último dia.</p>
+  <div class="card"><div class="linha"><span><label>Horas por dia</label><input id="cHoras" type="number" min="1" max="12" value="${esc(settings.horas_dia||2)}"></span>
+  <span><label>Dias da semana (0=dom … 6=sáb, separados por vírgula)</label><input id="cDias" value="${esc(settings.dias_semana||'1,2,3,4,5,6')}"></span>
+  <button class="btn" id="gerarCron">Gerar / reorganizar</button></div>
+  <p class="muted">Reorganizar mantém as tarefas já feitas e redistribui as pendentes a partir de hoje.</p></div>
+  <div id="listaCron" style="margin-top:14px">${tarefas.length?Object.entries(tarefas.reduce((g,t)=>{(g[t.data]=g[t.data]||[]).push(t);return g;},{}))
+    .map(([data,ts])=>`<div class="card" style="margin:10px 0"><h3>${diasNomes[new Date(data+'T12:00').getDay()]} · ${data.split('-').reverse().join('/')}</h3>
+    ${ts.map(t=>`<label style="color:var(--texto);font-size:14px"><input class="check" type="checkbox" ${t.feito?'checked':''} onchange="feitoCron(${t.id},this.checked)"> <span class="tag">${esc(t.tipo)}</span> ${t.feito?'<s>':''}${esc(t.titulo)}${t.feito?'</s>':''}</label>`).join('')}</div>`).join('')
+    :'<div class="aviso">Nenhum plano ainda. Informe suas horas e clique em “Gerar / reorganizar”.</div>'}</div>`;
+  $('#gerarCron').onclick=async()=>{await api('/api/settings',{horas_dia:$('#cHoras').value,dias_semana:$('#cDias').value});
+    settings=await api('/api/settings');await api('/api/cronograma/gerar',{horas_dia:Number($('#cHoras').value),dias_semana:$('#cDias').value});rotear();};}
+window.feitoCron=async(id,feito)=>{await api('/api/cronograma/'+id,{feito});};
+
+async function vStats(){const s=await api('/api/estatisticas');const hist=await api('/api/historico');
+  el.innerHTML=`<h1>Estatísticas</h1><p class="sub">Baseado nas suas respostas reais salvas.</p>
+  <h2>Por disciplina</h2><div class="card">${s.porDisciplina.length?s.porDisciplina.map(r=>{const p=Math.round(100*r.acertos/r.total);
+    return `<div class="linha"><span style="flex:2">${esc(r.disciplina)}</span><span style="flex:3">${barra(p)}</span><span class="tag ${corPct(p)}">${p}% (${r.acertos}/${r.total})</span></div>`;}).join(''):'<p class="muted">Responda questões para ver estatísticas.</p>'}</div>
+  <h2>Assuntos: dominados × atenção</h2><div class="card">${s.porAssunto.map(r=>{const p=Math.round(100*r.acertos/r.total);
+    return `<div class="linha"><span style="flex:2">${esc(r.disciplina)} · ${esc(r.assunto)}</span><span class="tag ${corPct(p)}">${p>=70?'🟢 dominado':p>=40?'🟡 reforço':'🔴 atenção'} ${p}% (${r.acertos}/${r.total})</span></div>`;}).join('')||'<p class="muted">Sem dados ainda.</p>'}</div>
+  <h2>Evolução (últimos 14 dias)</h2><div class="card">${s.evolucao.length?s.evolucao.map(r=>`<div class="linha"><span>${r.dia.split('-').reverse().join('/')}</span><span style="flex:3">${barra(Math.min(100,r.total*4),'')}</span><span class="muted">${r.total} questões · ${r.acertos} acertos</span></div>`).join(''):'<p class="muted">Sem respostas nos últimos 14 dias.</p>'}</div>
+  <h2>Histórico recente</h2><div class="card"><table><tr><th>Quando</th><th>Disciplina / assunto</th><th>Resultado</th></tr>
+  ${hist.slice(0,30).map(h=>`<tr><td>${esc(h.criado_em)}</td><td>${esc(h.disciplina)} · ${esc(h.assunto)}</td><td>${h.acertou?'✅':'❌'}</td></tr>`).join('')}</table></div>`;}
+
+async function vBiblioteca(){const b=await api('/api/biblioteca');
+  el.innerHTML=`<h1>Biblioteca</h1><p class="sub">Fontes oficiais e documentação. Provas de 2022 são do Cebraspe (referência histórica).</p>${AVISO_EDITAL}
+  <div class="grid">${b.links.map(l=>`<div class="card"><span class="tag">${esc(l.categoria||'')}</span><h3 style="margin-top:8px">${esc(l.titulo)}</h3>
+   <p class="muted">${esc(l.descricao||'')}</p><a class="btn" style="text-decoration:none;display:inline-block" href="${esc(l.url)}" target="_blank" rel="noopener">Abrir</a></div>`).join('')}</div>`;}
+
+async function vGithub(){const b=await api('/api/biblioteca');
+  el.innerHTML=`<h1>Projetos e ferramentas do GitHub</h1><p class="sub">Catálogo de referências verificadas em 30/12/2026 — inspiração e dependências possíveis. Nenhum código foi copiado; a arquitetura é própria (Node + SQLite).</p>
+  <div class="aviso"><strong>Conclusão:</strong> arquitetura própria + SQLite, UX inspirada em plataformas de estudo de concursos, edital reconstruído da fonte oficial e questões próprias rotuladas como inéditas.</div>
+  <div class="grid">${b.github.map(g=>`<div class="card"><h3><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.nome)}</a></h3>
+   <p class="muted">${esc(g.descricao)}</p><span class="tag">${esc(g.linguagem)}</span> <span class="tag">★ ${esc(g.estrelas)}</span> <span class="tag">${esc(g.licenca)}</span>
+   <p><strong>Veredito:</strong> ${esc(g.veredito)}</p></div>`).join('')}</div>`;}
+
+async function vProfessor(){const st=await api('/api/professor/status');
+  el.innerHTML=`<h1>Professor de IA</h1><p class="sub">Tire dúvidas de conteúdo. O histórico fica salvo.</p>
+  ${st.configurado?`<p class="muted">Modelo configurado: ${esc(st.modelo)}</p>`
+   :`<div class="aviso"><strong>Não configurado ainda.</strong> Para ativar: copie <code>.env.example</code> para <code>.env</code>, preencha <code>OPENAI_API_KEY</code> com sua chave (OpenAI ou API compatível) e reinicie o servidor com <code>node server.js</code>. Sem chave, o professor não finge responder.</div>`}
+  <div class="chat" id="chat">${st.historico.map(m=>`<div class="msg ${m.role}">${esc(m.content)}</div>`).join('')}</div>
+  <div class="linha" style="margin-top:14px"><input id="msgProf" placeholder="Ex.: explique normalização até a 3FN com um exemplo" ${st.configurado?'':'disabled'}>
+  <button class="btn" id="enviarProf" ${st.configurado?'':'disabled'}>Enviar</button></div>`;
+  const enviar=async()=>{const texto=$('#msgProf').value.trim();if(!texto)return;$('#msgProf').value='';
+    $('#chat').innerHTML+=`<div class="msg user">${esc(texto)}</div><div class="msg assistant" id="pensando">Pensando…</div>`;
+    try{const r=await api('/api/professor',{mensagem:texto});$('#pensando').textContent=r.resposta;}
+    catch(e){$('#pensando').textContent='Erro: '+e.message;}};
+  if(st.configurado){$('#enviarProf').onclick=enviar;$('#msgProf').onkeydown=e=>{if(e.key==='Enter')enviar();};}}
+
+async function vConfig(){settings=await api('/api/settings');
+  el.innerHTML=`<h1>Configurações e perfil</h1>
+  <div class="card"><label>Seu nome</label><input id="cfgNome" value="${esc(settings.nome)}">
+  <label>Perfil-alvo (filtra a trilha do edital)</label><select id="cfgPerfil">
+   <option value="desenvolvimento" ${settings.perfil_alvo==='desenvolvimento'?'selected':''}>Perfil 1 — Desenvolvimento de Sistemas</option>
+   <option value="infraestrutura" ${settings.perfil_alvo==='infraestrutura'?'selected':''}>Perfil 2 — Infraestrutura e Segurança</option>
+   <option value="ambos" ${settings.perfil_alvo==='ambos'?'selected':''}>Ambos (ainda decidindo)</option></select>
+  <label>Horas de estudo por dia</label><input id="cfgHoras" type="number" min="1" max="12" value="${esc(settings.horas_dia)}">
+  <label>Meta diária de questões</label><input id="cfgMeta" type="number" min="1" max="500" value="${esc(settings.meta_questoes)}">
+  <label>Tema</label><select id="cfgTema"><option value="escuro" ${settings.tema==='escuro'?'selected':''}>Escuro</option><option value="claro" ${settings.tema==='claro'?'selected':''}>Claro</option></select>
+  <br><button class="btn" id="salvarCfg">Salvar</button> <span id="cfgMsg" class="muted"></span></div>
+  <h2>Dados</h2><div class="card"><p class="muted">Seu progresso fica no banco SQLite local (<code>data/bnb.db</code>).</p>
+  <a class="btn sec" style="text-decoration:none;display:inline-block" href="/api/backup">⬇ Exportar backup (JSON)</a>
+  <button class="btn perigo" id="resetBtn">Resetar progresso</button></div>`;
+  $('#salvarCfg').onclick=async()=>{settings=await api('/api/settings',{nome:$('#cfgNome').value,perfil_alvo:$('#cfgPerfil').value,
+    horas_dia:$('#cfgHoras').value,meta_questoes:$('#cfgMeta').value,tema:$('#cfgTema').value});
+    document.documentElement.dataset.tema=settings.tema;$('#cfgMsg').textContent='Salvo ✔';iniciar();};
+  $('#resetBtn').onclick=async()=>{const c=prompt('Isso apaga respostas, simulados, XP e marcações. Digite RESETAR para confirmar:');
+    if(c==='RESETAR'){await api('/api/reset',{confirmar:c});alert('Progresso resetado.');location.hash='dashboard';rotear();}};}
+iniciar();

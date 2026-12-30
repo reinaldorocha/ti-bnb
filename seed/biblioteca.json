@@ -1,0 +1,80 @@
+[
+ {
+  "categoria": "Oficial BNB",
+  "descricao": "Anúncio de 24/12/2026: 110 vagas + 330 CR para Especialista Técnico – Analista de Sistema, 1º semestre de 2027. Edital ainda não publicado.",
+  "titulo": "Nota oficial: concurso BNB 2027 (FGV)",
+  "url": "https://www.bnb.gov.br/imprensa/noticias/-/asset_publisher/QGdgGhxvRtMv/content/banco-do-nordeste-anuncia-concurso-p%C3%BAblico-para-provimento-de-vagas-de-n%C3%ADveis-m%C3%A9dio-e-superior/44540"
+ },
+ {
+  "categoria": "Oficial Cebraspe 2022",
+  "titulo": "Página do concurso BNB 2022 (Cebraspe)",
+  "descricao": "Página oficial do certame de referência.",
+  "url": "http://www.cebraspe.org.br/concursos/banco_do_nordeste_22"
+ },
+ {
+  "categoria": "Provas oficiais 2022",
+  "titulo": "Prova 2022 — Conhecimentos Gerais (PDF)",
+  "descricao": "Prova oficial Cebraspe (772_BNB_CG1_01).",
+  "url": "https://cdn.cebraspe.org.br/concursos/BANCO_DO_NORDESTE_22/arquivos/772_BNB_CG1_01.PDF"
+ },
+ {
+  "categoria": "Provas oficiais 2022",
+  "titulo": "Prova 2022 — Perfil 1 Desenvolvimento (PDF)",
+  "descricao": "Prova oficial Cebraspe (772_BNB_001_01).",
+  "url": "https://cdn.cebraspe.org.br/concursos/banco_do_nordeste_22/arquivos/772_BNB_001_01.PDF"
+ },
+ {
+  "titulo": "Prova 2022 — Perfil 2 Infraestrutura e Segurança (PDF)",
+  "url": "https://cdn.cebraspe.org.br/concursos/banco_do_nordeste_22/arquivos/772_BNB_002_01.PDF",
+  "categoria": "Provas oficiais 2022",
+  "descricao": "Caderno oficial de Conhecimentos Específicos do Perfil 2 (Cebraspe)."
+ },
+ {
+  "categoria": "Gabaritos oficiais 2022",
+  "titulo": "Gabarito definitivo — Conhecimentos Gerais",
+  "descricao": "Gabarito oficial Cebraspe.",
+  "url": "https://cdn.cebraspe.org.br/concursos/BANCO_DO_NORDESTE_22/arquivos/GAB_DEFINITIVO_772_BNB_CG1_01.PDF"
+ },
+ {
+  "categoria": "Gabaritos oficiais 2022",
+  "titulo": "Gabarito definitivo — Perfil 1",
+  "descricao": "Gabarito oficial Cebraspe.",
+  "url": "https://cdn.cebraspe.org.br/concursos/BANCO_DO_NORDESTE_22/arquivos/GAB_DEFINITIVO_772_BNB_001_01.PDF"
+ },
+ {
+  "categoria": "Gabaritos oficiais 2022",
+  "titulo": "Gabarito definitivo — Perfil 2",
+  "descricao": "Gabarito oficial definitivo Cebraspe (PDF).",
+  "url": "https://cdn.cebraspe.org.br/concursos/BANCO_DO_NORDESTE_22/arquivos/GAB_DEFINITIVO_772_BNB_002_01.PDF"
+ },
+ {
+  "categoria": "Oficial Cebraspe 2022",
+  "titulo": "Edital nº 6 — resultado final das provas objetivas",
+  "descricao": "Documento oficial de 29/12/2022.",
+  "url": "https://cdn.cebraspe.org.br/concursos/banco_do_nordeste_22/arquivos/ED_6_BNB_2022_RES_FINAL_OBJ_CONV_BIO_HETERO.PDF"
+ },
+ {
+  "categoria": "Documentação",
+  "descricao": "Guia oficial do Scrum — leitura curta e cobrada em provas de engenharia de software.",
+  "titulo": "Scrum Guide (oficial, pt-BR)",
+  "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-PortugueseBR-3.0.pdf"
+ },
+ {
+  "categoria": "Documentação",
+  "descricao": "Principais riscos de segurança em aplicações web.",
+  "titulo": "OWASP Top 10",
+  "url": "https://owasp.org/Top10/"
+ },
+ {
+  "categoria": "Legislação",
+  "descricao": "Texto oficial da Lei Geral de Proteção de Dados.",
+  "titulo": "LGPD — Lei nº 13.709/2018 (Planalto)",
+  "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+ },
+ {
+  "categoria": "Documentação",
+  "descricao": "Referência de HTML, CSS, JavaScript e HTTP.",
+  "titulo": "MDN Web Docs",
+  "url": "https://developer.mozilla.org/pt-BR/"
+ }
+]
