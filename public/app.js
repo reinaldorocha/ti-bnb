@@ -82,7 +82,7 @@ async function vAulas(minha){
       aulas=await api('/api/aulas?'+new URLSearchParams({status}));}
     if(minhaSeq!==seqAula||!$('#listaAulas'))return;
     $('#listaAulas').innerHTML=avisoAula+(aulas.length?aulas.map(a=>`<div class="card" style="margin:10px 0">
-      <span class="tag">${esc(a.disciplina)}</span> ${a.complementar?'<span class="tag amarelo">complementar — não constou no edital TI 2022</span>':''}
+      <span class="tag">${esc(a.disciplina)}</span> ${a.disciplina==='Língua Portuguesa'?'<span class="tag verde">⭐ prioridade</span>':''} ${a.complementar?'<span class="tag amarelo">complementar — não constou no edital TI 2022</span>':''}
       <span class="tag tagStatus ${a.status==='concluida'?'verde':a.status==='em_andamento'?'amarelo':''}">${rot(a.status)}</span>
       <h3 style="margin-top:8px">${esc(a.titulo)}</h3><div class="muted">${esc(a.assunto)}${a.canal?' · '+esc(a.canal):''}${a.duracao?' · '+esc(a.duracao):''}${a.nivel?' · '+esc(a.nivel):''}</div>
       <div class="linha" style="margin-top:10px"><a class="btn" style="text-decoration:none;text-align:center" href="${esc(a.url)}" target="_blank" rel="noopener">▶ ASSISTIR AULA</a>
@@ -224,7 +224,7 @@ function atalhosCron(t){
   return `<button class="btn sec mini" data-t="${disc}" onclick="irAula(this.dataset.t)">🎬 Aula</button><button class="btn sec mini" data-d="${disc}" data-a="${ass}" onclick="irQuestoes(this.dataset.d,this.dataset.a)">✍️ Questões</button><button class="btn sec mini" onclick="irRevisao()">🃏 Revisão</button>`;}
 async function vCronograma(){const tarefas=await api('/api/cronograma');
   const diasNomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  el.innerHTML=`<h1>Cronograma inteligente</h1><p class="sub">Distribui os assuntos pendentes da semana (específicas têm prioridade), com revisões diárias e simulado no último dia.</p>
+  el.innerHTML=`<h1>Cronograma inteligente</h1><p class="sub">Prioridade: <strong>Língua Portuguesa primeiro</strong>, depois as específicas. Revisões diárias e simulado no último dia.</p>
   <div class="card"><label>Horas por dia</label><input id="cHoras" type="number" min="1" max="12" value="${esc(settings.horas_dia||2)}" style="max-width:140px">
   <label>Dias de estudo</label><div class="diasSemana">${diasNomes.map((n,i)=>`<label class="diaCheck"><input type="checkbox" class="cDia" value="${i}" ${(settings.dias_semana||'1,2,3,4,5,6').split(',').includes(String(i))?'checked':''}> ${n}</label>`).join('')}</div>
   <button class="btn" id="gerarCron" style="margin-top:12px">Gerar / reorganizar</button>

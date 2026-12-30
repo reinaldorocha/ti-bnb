@@ -96,7 +96,8 @@ function dashboard(){
     .map(r=>{ const q=db.prepare('SELECT COUNT(*) t, COALESCE(SUM(acertou),0) a FROM respostas r JOIN questoes q ON q.id=r.questao_id WHERE q.disciplina=?').get(r.nome);
       return {...r, questoes:q.t, acertos:q.a, pctAcerto:q.t?Math.round(100*q.a/q.t):null}; });
   const recomendacao = porDisc.filter(r=>r.estudados<r.assuntos)
-    .sort((a,b)=>((a.pctAcerto??50)-(b.pctAcerto??50)) || (a.estudados/a.assuntos)-(b.estudados/b.assuntos))[0] || null;
+    .sort((a,b)=>((a.nome==='Língua Portuguesa'?0:1)-(b.nome==='Língua Portuguesa'?0:1))
+      || ((a.pctAcerto??50)-(b.pctAcerto??50)) || (a.estudados/a.assuntos)-(b.estudados/b.assuntos))[0] || null;
   const flashHoje = db.prepare("SELECT COUNT(*) c FROM flashcards WHERE proxima_revisao<=date('now','localtime')").get().c;
   return { settings:s, editalPct: totAss?Math.round(100*estAss/totAss):0, assuntosTotal:totAss, assuntosEstudados:estAss,
     aulasTotal:aulas.total, aulasConcluidas:aulas.concluidas||0, questoesRespondidas:resp.total, acertos:resp.acertos,
@@ -151,7 +152,7 @@ async function api(req,res,url){
       if(q.get('disciplina')){sql+=' AND disciplina=?';args.push(q.get('disciplina'));}
       if(q.get('busca')){sql+=' AND (titulo LIKE ? OR assunto LIKE ? OR canal LIKE ? OR disciplina LIKE ?)';const t='%'+q.get('busca')+'%';args.push(t,t,t,t);}
       if(q.get('status')){sql+=' AND status=?';args.push(q.get('status'));}
-      return json(res,200,db.prepare(sql+' ORDER BY complementar,disciplina,titulo').all(...args)); }
+      return json(res,200,db.prepare(sql+" ORDER BY complementar,(disciplina='Língua Portuguesa') DESC,disciplina,titulo").all(...args)); }
     if((mm=p.match(/^\/api\/aulas\/(\d+)\/status$/))&&m==='POST'){ const b=await lerBody(req);
       if(!['nao_iniciada','em_andamento','concluida'].includes(b.status)) return json(res,400,{erro:'status inválido'});
       const a=db.prepare('SELECT * FROM aulas WHERE id=?').get(mm[1]); if(!a) return json(res,404,{erro:'aula não encontrada'});
